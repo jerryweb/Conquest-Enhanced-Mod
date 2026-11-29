@@ -340,7 +340,7 @@ Purchases["conquest.eng"] = {
 				-- CE Units
 
 				-- Infantry
-				{availability = "1.5", base = { "Infantry", "Single" }, class = {  }, grade = "Grade2", posture = { "Flexible" }, roles = {  }, effects = { "VsInfantry", "VsVehicle", "VsArmor" }, unit = "single_signaller"},
+				{availability = "1.5", base = { "Infantry", "Single" }, class = {  }, grade = "Grade2", posture = { "Flexible" }, roles = {  }, effects = { "VsInfantry", "VsVehicle", "VsArmor" }, unit = "single_signaller(eng)"},
 
 				-- Wheel vehicles
 				{availability = "1.4", base = { "Vehicle" }, class = { "Light" }, grade = "Grade1", posture = { "Flexible" }, roles = { "MG" }, effects = { "VsInfantry" }, unit = "willys_mb_vgo_eng"},

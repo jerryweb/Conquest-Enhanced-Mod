@@ -8,6 +8,14 @@ enableSabotageMechanics = 0.35
 -- Chance to enable AI drug enhancements for the match (20% per match)
 enableAiDrugEnhancements = 0.20
 
+-- Chance to enable the convoy escort event for the match (20% per match).
+-- When it rolls on, acceptable_convoy_losses is set once to a random whole number
+-- between the min and max below. The mission layer only runs the convoy event when
+-- that var is above 0, so a failed roll leaves it at 0.
+enableConvoyEvent = 10.20
+convoyAcceptableLossesMin = 3
+convoyAcceptableLossesMax = 6
+
 -- Defaults live here so this file works without edits to runtime_config.lua.
 -- Move the table there if you prefer all tuning values in one place.
 ConquestRearAttack = ConquestRearAttack or {}

@@ -371,15 +371,6 @@
 						{amount 1
 						}
 					}
-					{## "delay"
-						{time 0.2}
-					}
-					{## "entity_state"
-						{selector
-							{source current}
-						}
-						{tag_add _lua_mi}
-					}
 					{"delay"
 						{time 0.2}
 					}
@@ -1276,7 +1267,7 @@
 			}
 			{"ai_logic/frag_grenade_spam"
 				{condition
-					{expression "(1 & 3) | (2 & !3 & 4)"}
+					{type 1}
 					{terms
 						{"1.see_actors"
 							{selector
@@ -1329,8 +1320,11 @@
 								{source advanced}						
 								{group
 									{select
-										{zone
-											{zone "combat"}
+										{tag
+											{tag _user}
+										}
+										{tag
+											{tag _ai_support_inf}
 										}
 									}
 									{include
@@ -1357,15 +1351,12 @@
 										{player
 											{player "0"}
 										}
-										{player
-											{player "1"}
-										}
 									}
 								}
 								{group
 									{select
-										{zone
-											{zone "combat"}
+										{tag
+											{tag _user}
 										}
 									}
 									{include
@@ -1389,161 +1380,12 @@
 										{player
 											{player "0"}
 										}
-										{player
-											{player "1"}
-										}
 									}
 								}
 							}
 							{distance
 								{mode in_range}
-								{min 5}
-								{max 26}
-							}
-							{detection located}
-						}
-						{"2.cmp_i"
-							{var "garrison_end$"}
-							{op "=="}
-							{value 1}
-						}
-						{"3.cmp_i"
-							{var "user_is_defender$"}
-							{op "=="}
-							{value 1}
-						}
-						{"4.see_actors"
-							{selector
-								{source advanced}
-								{group
-									{select
-										{tag
-											{tag _bot}
-										}
-									}
-									{include
-										{with_item
-											{type amount}
-											{item "fg"}
-											{min 1}
-										}
-										{state
-											{state operatable}
-										}
-										{prop
-											{prop human}
-										}
-									}
-									{exclude
-										{state
-											{state dead}
-										}
-										{state
-											{state inactive}
-										}
-										{state
-											{state user_control}
-										}
-										{state
-											{state linked}
-										}
-										{tag
-											{tag _lua_mi}
-										}
-										{tag
-											{tag repairing}
-										}
-										{tag
-											{tag reloading}
-										}
-									}
-								}
-							}
-							{enemy
-								{source advanced}
-								{group
-									{select
-										{zone
-											{zone "combat"}
-										}
-									}
-									{include
-										{prop
-											{prop human}
-										}
-										{state
-											{state operatable}
-										}
-									}
-									{exclude
-										{state
-											{state dead}
-										}
-										{state
-											{state inactive}
-										}
-										{state
-											{state linked}
-										}
-										{tag
-											{tag _bot}
-										}
-										{tag
-											{tag cmp_def}
-										}
-										{player
-											{player "0"}
-										}
-										{player
-											{player "1"}
-										}
-										{player
-											{player "3"}
-										}
-									}
-								}
-								{group
-									{select
-										{zone
-											{zone "combat"}
-										}
-									}
-									{include
-										{prop
-											{prop cannon}
-										}
-										{state
-											{state "operatable inhabited"}
-										}
-									}
-									{exclude
-										{state
-											{state linked}
-										}
-										{state
-											{state inactive}
-										}
-										{tag
-											{tag cmp_mg}
-										}
-										{tag
-											{tag _bot}
-										}
-										{player
-											{player "0"}
-										}
-										{player
-											{player "1"}
-										}
-										{player
-											{player "3"}
-										}
-									}
-								}
-							}
-							{distance
-								{mode in_range}
-								{min 5}
+								{min 2}
 								{max 26}
 							}
 							{detection located}
@@ -1613,6 +1455,14 @@
 								{enemy
 									{source advanced}
 									{group
+										{select
+											{tag
+												{tag _user}
+											}
+											{tag
+												{tag _ai_support_inf}
+											}
+										}
 										{include
 											{prop
 												{prop human}
@@ -1637,12 +1487,14 @@
 											{player
 												{player "0"}
 											}
-											{player
-												{player "1"}
-											}
 										}
 									}
 									{group
+										{select
+											{tag
+												{tag _user}
+											}
+										}
 										{include
 											{prop
 												{prop cannon}
@@ -1664,15 +1516,12 @@
 											{player
 												{player "0"}
 											}
-											{player
-												{player "1"}
-											}
 										}
 									}
 								}
 								{distance
 									{mode in_range}
-									{min 5}
+									{min 2}
 									{max 26}
 								}
 								{detection located}
@@ -3486,6 +3335,9 @@
 											{tag
 												{tag possible_enemy_officer}
 											}
+											{tag
+												{tag _convoy}
+											}
 										}
 										{include
 											{state
@@ -3529,6 +3381,9 @@
 											}
 											{tag
 												{tag possible_enemy_officer}
+											}
+											{tag
+												{tag _convoy}
 											}
 										}
 										{include

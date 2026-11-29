@@ -1051,6 +1051,9 @@
 											{tag
 												{tag cmp_def}
 											}
+											{tag
+												{tag _convoy}
+											}
 										}
 									}
 								}
@@ -1111,6 +1114,9 @@
 											{tag
 												{tag cmp_def}
 											}
+											{tag
+												{tag _convoy}
+											}
 										}
 									}
 									{amount 12
@@ -1164,6 +1170,9 @@
 											}
 											{tag
 												{tag cmp_def}
+											}
+											{tag
+												{tag _convoy}
 											}
 										}
 									}
@@ -1354,6 +1363,9 @@
 											{prop
 												{prop sq_he_medium}
 											}
+											{tag
+												{tag _convoy}
+											}
 										}
 									}
 									{group
@@ -1397,6 +1409,9 @@
 											}
 											{prop
 												{prop cannon}
+											}
+											{tag
+												{tag _convoy}
 											}
 										}
 									}
@@ -1451,12 +1466,9 @@
 											{prop
 												{prop "-turret"}
 											}
-											;{prop
-											;	{prop sq_he_large}
-											;}
-											;{prop
-											;	{prop sq_he_medium}
-											;}
+											{tag
+												{tag _convoy}
+											}
 										}
 									}
 									{group
@@ -1504,6 +1516,9 @@
 											{prop
 												{prop sq_he_medium}
 											}
+											{tag
+												{tag _convoy}
+											}
 										}
 									}
 									{group
@@ -1547,6 +1562,9 @@
 											}
 											{prop
 												{prop sq_he_large}
+											}
+											{tag
+												{tag _convoy}
 											}
 										}
 									}
@@ -1617,6 +1635,9 @@
 									{prop
 										{prop sq_he_medium}
 									}
+									{tag
+										{tag _convoy}
+									}
 								}
 							}
 							{group
@@ -1660,6 +1681,9 @@
 									}
 									{prop
 										{prop cannon}
+									}
+									{tag
+										{tag _convoy}
 									}
 								}
 							}
@@ -1714,12 +1738,9 @@
 									{prop
 										{prop "-turret"}
 									}
-									;{prop
-									;	{prop sq_he_large}
-									;}
-									;{prop
-									;	{prop sq_he_medium}
-									;}
+									{tag
+										{tag _convoy}
+									}
 								}
 							}
 							{group
@@ -1767,6 +1788,9 @@
 									{prop
 										{prop sq_he_medium}
 									}
+									{tag
+										{tag _convoy}
+									}
 								}
 							}
 							{group
@@ -1810,6 +1834,9 @@
 									}
 									{prop
 										{prop sq_he_large}
+									}
+									{tag
+										{tag _convoy}
 									}
 								}
 							}

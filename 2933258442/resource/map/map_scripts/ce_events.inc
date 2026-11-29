@@ -22,5 +22,11 @@
 	{event "talk_on"}
 
 ;============ CE EVENTS ========================================
+	{event "convoy_event_active"}
+	{event "convoy_event_failed"}
+	{event "convoy_objective_notify"}
+	{event "convoy_route_set"}
+	{event "convoy_unit_id_set"}
 	{event "cut_communications"}
-	{event "init_radio_mechanics"}
+	{event "init_radio_mechanics"} 
+	

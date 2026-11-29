@@ -23,6 +23,11 @@
     }
 
 ;============= Vanilla and Overloaded Functions =============
+    {on spawn
+        {add_view "documents" "documents" "body"}
+        {add_view "fuel" "fuel" "body"}
+    }
+
     {on break
         {if not tagged "exploded"
             {if component "body"
@@ -41,15 +46,17 @@
         }
     }
 
-    {on crew out    
+    {on crew out
+        ;// for ai support transport vehicles that are not in a convoy
         {if not user_control
             {if prop "multi_board"
                 {if prop "truck"
-                    {if not crew_in_place "seat1"
-                        {delay 3 {tags add "_ai_veh_empty"}}
-                        ;// for ai support transport vehicles
-                        {if tagged "no_scavenge"
-                            {hide 5}
+                    {if not tagged "_convoy"
+                        {if not crew_in_place "seat1"
+                            {delay 3 {tags add "_ai_veh_empty"}}
+                            {if tagged "no_scavenge"
+                                {hide 5}
+                            }
                         }
                     }
                 }
@@ -109,8 +116,12 @@
     }
 
     {on "hide_transports"
+        ;{drop_orders}
         {tags remove "_transport_rtb"}
-        {hide 5}      
+        {if tagged "convoy_to_safety"
+            {tags remove "convoy_to_safety"}
+        }     
+        {hide 5}       
     }
 
     {on "ce_build_ai_cannon_sandbags"
@@ -122,6 +133,14 @@
         {tags add "trooper_to_crew"}
         {delay 30
             {tags remove "trooper_to_crew"}
+        }
+    }
+
+    {on "show_convoy_icon"
+        {if rand 0.5
+            {view start "documents"}
+        else
+            {view start "fuel"}
         }
     }
 

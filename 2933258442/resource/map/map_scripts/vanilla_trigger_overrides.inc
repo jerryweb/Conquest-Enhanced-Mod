@@ -2716,6 +2716,12 @@
 										{tag
 											{tag _ai_support_for_user}
 										}
+										{tag
+											{tag _convoy}
+										}
+										{tag
+											{tag convoy_to_safety}
+										}
 									}
 								}
 							}
@@ -2776,6 +2782,12 @@
 									}
 									{tag
 										{tag _ai_support_for_user}
+									}
+									{tag
+										{tag _convoy}
+									}
+									{tag
+										{tag convoy_to_safety}
 									}
 								}
 							}

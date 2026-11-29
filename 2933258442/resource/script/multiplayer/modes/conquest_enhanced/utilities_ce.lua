@@ -33,6 +33,27 @@ local function checkVarPercentage(varName, varPecetage)
   print(varName .. " = ", result)
 end
 
+-- True for the whole match once the convoy event has been rolled on.
+local convoyEventActive = false
+
+function ConquestContext.IsConvoyEventActive()
+  return convoyEventActive
+end
+
+-- Rolls the convoy event once per match. Only runs when the bot attacks. Writes only
+-- acceptable_convoy_losses: 0 when off, otherwise a random whole number in [min, max].
+local function SetConvoyEventVars()
+  convoyEventActive = false
+  local losses = 0
+  if not ConquestState.botDefender and enableConvoyEvent > 0
+    and (enableConvoyEvent >= 1 or math.random() < enableConvoyEvent) then
+    losses = math.random(convoyAcceptableLossesMin, convoyAcceptableLossesMax)
+    convoyEventActive = true
+  end
+  BotApi.Scene:SetVar("acceptable_convoy_losses", losses)
+  print("acceptable_convoy_losses = ", losses)
+end
+
 -- Helper function to check if a table contains a specific value
 local function contains(tbl, target)
 	if not tbl then return false end
@@ -127,6 +148,7 @@ function ConquestContext.SetCEVarsInMissionScript()
 	checkVarPercentage("enable_ce_radio_mechanic", enableCommunicationsCutMechanics) -- use this to control both variables for now
   checkVarPercentage("enable_ce_cut_communications_mechanic", enableCommunicationsCutMechanics)
 	checkVarPercentage("enable_ai_drug_enhancements", enableAiDrugEnhancements)
+	SetConvoyEventVars()
 	
 end
 

@@ -21,5 +21,14 @@
 				{secondary}
 				{state hidden}
 			}
+			{"defend_convoy"
+				{desc "mission/multi/task_defend_convoy_event"}
+				{state hidden}
+				{point convoy_route_pointer}
+			}
+			{"prep_convoy_defenses"
+				{desc "mission/multi/task_prep_convoy_route_event"}
+				{state hidden}
+			}
 		}
 

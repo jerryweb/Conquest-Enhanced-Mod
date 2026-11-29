@@ -24,3 +24,5 @@
 	{"weather_pool_selected"}
 	{"weather_change_pending"}
 
+	{"convoy_wave_count"}
+	{"acceptable_convoy_losses"}
