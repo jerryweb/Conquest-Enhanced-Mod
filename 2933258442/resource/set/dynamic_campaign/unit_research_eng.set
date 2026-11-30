@@ -10,8 +10,11 @@
 
 	{ tech "reinforcement_stage_2"		requires "single_officer(eng)"										costs 0  position 1 2}
 	{ tech "reinforcement_stage_3"		requires "reinforcement_stage_2 squad_officer_con(eng)"				costs 7  position 3 2}
+	{"conquest_ai_support_level_1_eng"		requires	"reinforcement_stage_3"		costs 1  position 4 1}
 	{ tech "reinforcement_stage_4"		requires "reinforcement_stage_3 squad_officer_m5a1_halftrack_con"			costs 8  position 5 2}
+	{"conquest_ai_support_level_2_eng"		requires	"conquest_ai_support_level_1_eng reinforcement_stage_4"		costs 2  position 6 1}
 	{ tech "reinforcement_stage_5"		requires "reinforcement_stage_4"	costs 9  position 7 2}
+	{"conquest_ai_support_level_3_eng"		requires	"conquest_ai_support_level_2_eng reinforcement_stage_5"		costs 2  position 7 1}
 ;TOTAL:
 
 
