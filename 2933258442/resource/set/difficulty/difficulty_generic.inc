@@ -1,10 +1,10 @@
 	{any
 		{translate_damage 8}		;// damage multiplier for blastwave damage to humans
-		{cover_hitchance 1.0}			;// the probability of hitting a soldier behind cover
-		{cover_damage 0.7}			;// damage when protected by cover
+		{cover_hitchance 0.8}			;// the probability of hitting a soldier behind cover
+		{cover_damage 0.65}			;// damage when protected by cover
 
-		{crawl_hitchance 1.0}			;// the probabiltiy of hitting a soldier in crawl position
-		{crawl_damage 0.75}			;// damage when in prone position
+		{crawl_hitchance 0.8}			;// the probabiltiy of hitting a soldier in crawl position
+		{crawl_damage 0.65}			;// damage when in prone position
 
 		{vehicle_burst 1.20}		;// increase bullet count in 1 burst for all vehicles (values < 1 reduce shots in burst)
 		{cover_mgun_burst 1}		;// increase bullet count in 1 burst of soldier with mgun in horizontal cover
