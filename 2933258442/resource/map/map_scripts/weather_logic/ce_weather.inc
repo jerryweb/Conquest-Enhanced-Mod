@@ -1,7 +1,7 @@
 ; File created by Hawka
 ;==========================================================================================================
 			
-; Lua owns the 5-20 minute delay. This trigger consumes one request per battle.
+; Lua owns the 5-25 minute delay. This trigger consumes one request per battle.
 			; Leaf-level only: season_id/pool_id are now tested once by the grouping
 			; wrapper in weather_cases.inc, not repeated per entry. Duplicate
 			; top-level cases (same season/pool, different selection) cause GEM's
