@@ -61,6 +61,12 @@
                     }
                 }
             }            
+        else user_control
+            {if prop "drop_plane"
+                {if not crew_in_place "seat1"
+                    {hide 25}
+                }
+            }
         }
     }
 
