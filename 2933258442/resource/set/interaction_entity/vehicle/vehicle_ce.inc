@@ -86,6 +86,12 @@
             }
         }
     }   
+
+    {on operatable off
+        {if tagged "_convoy"
+            {call "remove_convoy_settings"}
+        }
+    }
 ; ================= CE Functions ===========================
     {on "smoke_for_test"
         {add_view "smoke_yellow_norm" "smoke" "root"}
@@ -148,6 +154,14 @@
         else
             {view start "fuel"}
         }
+    }
+
+    {on "remove_convoy_settings"
+        {view stop "fuel"}    
+        {view stop "documents"}
+        {tags remove "_convoy"}
+        {tags remove "convoy_to_safety"}
+        {tags remove "convoy_on_mission"}
     }
 
 (include "veh_sandbags.inc")

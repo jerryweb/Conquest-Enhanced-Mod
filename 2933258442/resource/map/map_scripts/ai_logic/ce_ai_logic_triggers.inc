@@ -1699,7 +1699,7 @@
 						{tag_remove _ap_grenade_target}
 					}
 					{"delay"
-						{time 2.5}
+						{time 0.5}
 					}
 					{"trigger"
 						{name "ai_logic/frag_grenade_spam"}
