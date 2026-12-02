@@ -2872,6 +2872,45 @@
 						{"delay"
 							{time 0.5}
 						}
+						{"switch"
+							{"case"
+								{condition
+									{type cmp_i}
+									{var "tier2$"}
+									{op "=="}
+									{value 1}
+								}
+								{"if"
+									{condition
+										{type rand}
+										{value 0.15}
+									}
+									{"entity_state"
+										{selector
+											{source current}
+										}
+										{tag_add _contains_ammo}
+									}
+								}
+							}
+							{"default"
+								{"if"
+									{condition
+										{type rand}
+										{value 0.05}
+									}
+									{"entity_state"
+										{selector
+											{source current}
+										}
+										{tag_add _contains_ammo}
+									}
+								}
+							}
+						}
+						{"delay"
+							{time 0.1}
+						}
 						{"effect"
 							{selector
 								{source current}
@@ -3130,13 +3169,61 @@
 						{state inhabited}
 					}
 					{"delay"
-						{time 0.1}
+						{time 0.5}
 					}
 					{"wait"
 						{selector
 							{source current}
 						}
-						{time 5}
+						{time 8}
+					}
+					{"switch"
+						{"case"
+							{condition
+								{type entities}
+								{selector
+									{source advanced}
+									{group
+										{select
+											{tag
+												{tag select_convoy_at_dest}
+											}
+										}
+										{include
+											{tag
+												{tag _contains_ammo}
+											}
+											{prop
+												{prop vehicle}
+											}
+											{state
+												{state "operatable chassis_work inhabited"}
+											}
+										}
+										{exclude
+											{state
+												{state user_control}
+											}
+											{state
+												{state inactive}
+											}
+											{tag
+												{tag _bot}
+											}
+										}
+									}
+								}
+							}
+							{"effect"
+								{selector
+									{source current}
+								}
+								{effect spawn_crate_from_convoy}
+							}
+							{"delay"
+								{time 0.2}
+							}
+						}
 					}
 					{"action"
 						{selector
@@ -3160,7 +3247,7 @@
 						{tag_remove select_convoy_at_dest}
 					}
 					{"delay"
-						{time 0.2}
+						{time 1}
 					}
 					{"trigger"
 						{name "conquest_enhanced_mechanics/convoy/at_flag"}
@@ -3275,7 +3362,7 @@
 			}
 			{"conquest_enhanced_mechanics/convoy/mission_end"
 				{condition
-					{expression "2 | (1 & !4 & 5) | 3"}
+					{expression "2 | (1 & !3 & !4 & 5) | 3"}
 					{terms
 						{"1.cmp_i"
 							{var "convoy_wave_count$"}
@@ -3615,7 +3702,7 @@
 			}
 			{"conquest_enhanced_mechanics/convoy/convoy_almost_done_warning"
 				{condition
-					{expression "1 & !2 & 3 & 4 & !5"}
+					{expression "!2 & 3 & 4 & !5"}
 					{terms
 						{"1.cmp_i"
 							{var "acceptable_convoy_losses$"}
@@ -3657,6 +3744,113 @@
 									{type human}
 								}
 								{text "mission/multi/defend_convoy_win"}
+							}
+						}
+					}
+					{"delay"
+						{time 8}
+					}
+					{"event"
+						{event "talk_on"}
+						{mode reset}
+						{delay 0}
+					}
+				}
+			}			
+			{"conquest_enhanced_mechanics/convoy/convoy_delivered_supplies_warning"
+				{condition
+					{expression "1 & !2"}
+					{terms
+						{"1.entities"
+							{selector
+								{tag _supplies_dropped}
+								{type vehicle}
+							}
+						}
+						{"2.event"
+							{id "talk_on"}
+						}
+					}
+				}
+				{actions
+					{"event"
+						{event "talk_on"}
+						{mode set}
+						{delay 0}
+					}
+					{"entity_state"
+						{selector
+							{amount 1
+							}
+							{tag _supplies_dropped}
+						}
+						{tag_remove _supplies_dropped}
+					}
+					{"delay"
+						{time 0.1}
+					}
+					{"switch"
+						{"default"
+							{"talk"
+								{selector
+									{amount 1
+									}
+									{tag player}
+									{type human}
+								}
+								{text "mission/multi/convoy_ammo_alert"}
+							}
+						}
+					}
+					{"delay"
+						{time 8}
+					}
+					{"event"
+						{event "talk_on"}
+						{mode reset}
+						{delay 0}
+					}
+					{"delay"
+						{time 0.1}
+					}
+					{"trigger"
+						{name "conquest_enhanced_mechanics/convoy/convoy_delivered_supplies_warning"}
+					}
+				}
+			}
+			{"conquest_enhanced_mechanics/convoy/convoy_reward_warning"
+				{condition
+					{expression "1 & !2"}
+					{terms
+						{"1.entities"
+							{selector
+								{tag ce_tractor_mp}
+							}
+						}
+						{"2.event"
+							{id "talk_on"}
+						}
+					}
+				}
+				{actions
+					{"event"
+						{event "talk_on"}
+						{mode set}
+						{delay 0}
+					}
+					{"delay"
+						{time 0.1}
+					}
+					{"switch"
+						{"default"
+							{"talk"
+								{selector
+									{amount 1
+									}
+									{tag player}
+									{type human}
+								}
+								{text "mission/multi/convoy_complete_reqard_alert"}
 							}
 						}
 					}

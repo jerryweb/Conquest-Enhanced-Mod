@@ -280,7 +280,7 @@ Purchases["conquest.rus"] = {
 				{availability = "1.4", base = { "Infantry", "Squad" }, class = {  }, grade = "Grade4", posture = { "Flexible" }, roles = { "Assault" }, effects = { "VsInfantry" }, unit = "squad_veteran_guard_assault_late(rus)"},
 				{availability = "1.4", base = { "Infantry", "Squad" }, class = {  }, grade = "Grade4", posture = { "Flexible" }, roles = { "Assault" }, effects = { "VsInfantry" }, unit = "squad_guards_marine_assault_44_con(rus)"},
 				{availability = "1.4", base = { "Infantry", "Single" }, class = {  }, grade = "Grade4", posture = { "Flexible" }, roles = { "Recon" }, effects = { "VsInfantry" }, unit = "elite_guards_sniper(rus)"},
-				{availability = "1.5", base = { "Infantry", "Single" }, class = {  }, grade = "Grade3", posture = { "Flexible" }, roles = {  }, effects = { "VsInfantry", "VsVehicle", "VsArmor" }, unit = "single_signaller(rus)"},
+				{availability = "1.5", base = { "Infantry", "Single" }, class = {  }, grade = "Grade3", posture = { "Flexible" }, roles = { "Breakthrough" }, effects = { "VsInfantry", "VsVehicle", "VsArmor" }, unit = "single_signaller(rus)"},
 
 				-- Tanks
 				{availability = "1.6", base = { "Tank" }, class = { "Medium" }, grade = "Grade2", posture = { "Offensive" }, roles = {  }, effects = { "VsInfantry", "VsVehicle", "VsArmor" }, unit = "t34m"},

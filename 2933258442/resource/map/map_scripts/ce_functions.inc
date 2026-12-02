@@ -923,13 +923,23 @@
 				{"sound"
 					{name "mission/task_fulfilled"}
 				}
-				{"set_i"
-					{var "acceptable_convoy_losses$"}
-					{op "="}
-					{value 0}
+				{"objective_progress"
+					{hide}
+					{set 0}
+					{add 0}
+					{title "mission/multi/acceptable_convoy_losses_1_label"}
 				}
-				{"call"
-					{function "set_convoy_losses_counter"}
+				{"delay"
+					{time 1}
+				}
+				{"effect"
+					{selector
+						{source standart}
+						{amount 1
+						}
+						{tag player_spawn}
+					}
+					{effect spawn_ce_tractor_mp}
 				}
 			}
 			{"fail_defend_convoy_task"

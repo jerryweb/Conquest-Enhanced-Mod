@@ -126,6 +126,16 @@
 		{tags remove "_lua_mi"}
 	}
 
+	{on "signaller_retreat_to_reload"
+		{delay 30
+			{tags remove "_fall_back_to_reload"}
+			{tags remove "_lua_mi"}	
+			{if not dead
+				{call "tag_squad_need_next_order"}
+			}
+		}
+	}
+
 	{on "set_ai_support_unit_for_user"
 		{if not user_control
 			{tags add "ai_support_selected"}

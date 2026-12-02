@@ -149,22 +149,78 @@
     }
 
     {on "show_convoy_icon"
-        {if rand 0.5
-            {view start "documents"}
-        else
-            {view start "fuel"}
+        {add_view "mp_defend" "mp_defend" "body"}
+        {view start "mp_defend"}
+        {if tagged "_contains_ammo"
+            {view start "ammo"}
+        ;else
+        ;    {view start "documents"}
         }
     }
 
     {on "remove_convoy_settings"
         {view stop "fuel"}    
+        {view stop "ammo"}
         {view stop "documents"}
+        {view stop "mp_defend"}
         {tags remove "_convoy"}
+        {tags remove "_contains_ammo"}
         {tags remove "convoy_to_safety"}
         {tags remove "convoy_on_mission"}
+    }
+
+    {on "spawn_crate_from_convoy"
+        {if tagged "ger"
+            {spawn "inf_crate_ger" offset 0 200 0 random_position 100 constrain_after_dir random_orientation
+                {tags add "_supplies_dropped"}
+                {spawn "ammo" "basis"
+                    {delay 25  {hide 5}}
+                }
+            }
+        else tagged "rus"
+            {spawn "inf_crate_rus" offset 0 200 0 random_position 100 constrain_after_dir random_orientation
+                {tags add "_supplies_dropped"}
+                {spawn "ammo" "basis"
+                    {delay 25  {hide 5}}
+                }
+            }
+        else tagged "fin"
+            {spawn "inf_crate_fin" offset 0 200 0 random_position 100 constrain_after_dir random_orientation
+                {tags add "_supplies_dropped"}
+                {spawn "ammo" "basis"
+                    {delay 25  {hide 5}}
+                }
+            }
+        else tagged "usa"
+            {spawn "inf_crate_usa" offset 0 200 0 random_position 100 constrain_after_dir random_orientation
+                {tags add "_supplies_dropped"}
+                {spawn "ammo" "basis"
+                    {delay 25  {hide 5}}
+                }
+            }
+        else tagged "eng"
+            {spawn "inf_crate_eng" offset 0 200 0 random_position 100 constrain_after_dir random_orientation
+                {tags add "_supplies_dropped"}
+                {spawn "ammo" "basis"
+                    {delay 25  {hide 5}}
+                }
+            }
+        }
+
+        {tags remove "_contains_ammo"}
+        {view stop "ammo"}
     }
 
 (include "veh_sandbags.inc")
 }
 
 (include "radio_vehicle_tagging.inc")
+
+{"ce_tractor_mp"
+    {on spawn
+         {spawn "mp_watchout"
+            {delay 60  {hide 5}}
+         }
+         {tags add "ce_tractor_mp"} 
+    }
+}

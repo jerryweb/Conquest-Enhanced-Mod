@@ -2342,6 +2342,337 @@
 					}
 				}
 			}
+			{"ai_logic/signaller_target_enemy"
+				{condition
+					{terms
+						{"1.see_actors"
+							{selector
+								{source advanced}
+								{group
+									{select
+										{tag
+											{tag ai_signaller}
+										}
+									}
+									{include
+										{prop
+											{prop human}
+										}
+										{state
+											{state operatable}
+										}
+										{with_item
+											{type existance}
+											{item "ai_flare_pistol"}
+										}
+									}
+									{exclude
+										{state
+											{state dead}
+										}
+										{state
+											{state user_control}
+										}
+										{tag
+											{tag _fall_back_to_reload}
+										}
+										{state
+											{state inactive}
+										}
+										{state
+											{state linked}
+										}
+									}
+								}
+							}
+							{enemy
+								{source advanced}
+								{group
+									{select
+										{tag
+											{tag _user}
+										}
+										{tag
+											{tag _ai_support_inf}
+										}
+									}
+									{include
+										{state
+											{state operatable}
+										}
+										{zone
+											{zone "gamezone"}
+										}
+									}
+									{exclude
+										{state
+											{state dead}
+										}
+										{state
+											{state inactive}
+										}
+										{state
+											{state linked}
+										}
+									}
+								}
+							}
+							{distance
+								{mode near_than}
+								{meters 118}
+							}
+							{detection located}
+						}
+					}
+				}
+				{actions
+					{"delay"
+						{time 0.1}
+					}
+					{"if"
+						{condition
+							{type see_actors}
+							{selector
+								{source advanced}
+								{group
+									{select
+										{tag
+											{tag ai_signaller}
+										}
+									}
+									{include
+										{prop
+											{prop human}
+										}
+										{state
+											{state operatable}
+										}
+										{with_item
+											{type existance}
+											{item "ai_flare_pistol"}
+										}
+									}
+									{exclude
+										{state
+											{state dead}
+										}
+										{state
+											{state user_control}
+										}
+										{tag
+											{tag _fall_back_to_reload}
+										}
+										{state
+											{state inactive}
+										}
+										{state
+											{state linked}
+										}
+									}
+								}
+							}
+							{enemy
+								{source advanced}
+								{group
+									{select
+										{tag
+											{tag _user}
+										}
+										{tag
+											{tag _ai_support_inf}
+										}
+									}
+									{include
+										{state
+											{state operatable}
+										}
+										{zone
+											{zone "gamezone"}
+										}
+									}
+									{exclude
+										{state
+											{state dead}
+										}
+										{state
+											{state inactive}
+										}
+										{state
+											{state linked}
+										}
+									}
+								}
+							}
+							{distance
+								{mode near_than}
+								{meters 118}
+							}
+							{detection located}
+							{tag
+								{"tag pair"}
+								{"for selector" _signaller_select_for_action}
+								{"for enemy" _signaller_target}
+							}
+						}
+						{"delay"
+							{time 0.1}
+						}
+						{"select"
+							{amount 1
+							}
+							{tag _signaller_select_for_action}
+							{type human}
+							{state operatable}
+						}
+						{"delay"
+							{time 0.1}
+						}
+						{"entity_state"
+							{selector
+								{source current}
+							}
+							{tag_add _lua_mi}
+						}
+						{"actor_state"
+							{selector
+								{source current}
+							}
+							{drop "orders sensor senseless"}
+						}
+						{"inventory"
+							{selector
+								{source current}
+							}
+							{action take}
+							{item "ai_flare_pistol"}
+						}
+						{"delay"
+							{time 3}
+						}
+						{"action"
+							{selector
+								{source current}
+							}
+							{drop orders}
+							{action attack_ground}
+							{target
+								{amount 1
+								}
+								{tag _signaller_target}
+								{zone "gamezone"}
+								{state "not dead"}
+							}
+						}
+						{"delay"
+							{time 5}
+						}
+						{"action"
+							{selector
+								{source current}
+							}
+							{drop orders}
+							{action cancel}
+							{target
+								{source advanced}
+								{group
+									{select
+										{tag
+											{tag spawn_anchor}
+										}
+									}
+								}
+								{sort
+									{type entity}
+									{entity
+										{amount 1
+										}
+										{tag _signaller_target}
+										{zone "gamezone"}
+										{type human}
+										{state "not dead"}
+									}
+								}
+								{amount 1
+								}
+							}
+						}
+						{"delay"
+							{time 0.5}
+						}
+						{"action"
+							{selector
+								{source current}
+							}
+							{drop orders}
+							{action move}
+							{target
+								{source advanced}
+								{group
+									{select
+										{tag
+											{tag spawn_anchor}
+										}
+									}
+								}
+								{sort
+									{type entity}
+									{entity
+										{amount 1
+										}
+										{tag _signaller_target}
+										{zone "gamezone"}
+										{type human}
+										{state "not dead"}
+									}
+								}
+								{amount 1
+								}
+							}
+						}
+						{"delay"
+							{time 0.5}
+						}
+						{"actor_state"
+							{selector
+								{source current}
+							}
+							{movement
+								{speed assault}
+								{kind fast}
+								{type normal}
+							}
+						}
+						{"effect"
+							{selector
+								{source current}
+							}
+							{effect signaller_retreat_to_reload}
+						}
+						{"delay"
+							{time 0.5}
+						}
+						{"entity_state"
+							{selector
+								{source current}
+							}
+							{tag_add _fall_back_to_reload}
+							{tag_remove _signaller_select_for_action}
+						}
+						{"entity_state"
+							{selector
+								{tag _signaller_target}
+							}
+							{tag_remove _signaller_target}
+						}
+					}
+					{"delay"
+						{time 5}
+					}
+					{"trigger"
+						{name "ai_logic/signaller_target_enemy"}
+					}
+				}
+			}
 
 ;=========== Air =======================================================================================
 			{"ai_logic/air/start_air_raid_event"

@@ -306,7 +306,7 @@ Purchases["conquest.ger"] = {
 				{availability = "1.4", base = { "Infantry", "Squad" }, class = {  }, grade = "Grade4", posture = { "Offensive" }, roles = { "Assault" }, effects = { "VsInfantry" }, unit = "squad_pzlehr_pz_sturmgren_late_all2(ger)"},
 				{availability = "1.4", base = { "Infantry", "Squad" }, class = {  }, grade = "Grade4", posture = { "Offensive" }, roles = { "Recon" }, effects = {  }, unit = "squad_pzlehr_recon_late_all2(ger)"},
 				{availability = "1.4", base = { "Infantry", "Single" }, class = {  }, grade = "Grade4", posture = { "Flexible" }, roles = { "Recon" }, effects = { "VsInfantry" }, unit = "single_sniper_elite1(ger)"},
-				{availability = "1.5", base = { "Infantry", "Single" }, class = {  }, grade = "Grade3", posture = { "Flexible" }, roles = {  }, effects = { "VsInfantry", "VsVehicle", "VsArmor" }, unit = "single_signaller(ger)"},
+				{availability = "1.5", base = { "Infantry", "Single" }, class = {  }, grade = "Grade3", posture = { "Flexible" }, roles = { "Breakthrough" }, effects = { "VsInfantry", "VsVehicle", "VsArmor" }, unit = "single_signaller(ger)"},
 
 				-- NEEDS DECISION - left commented out
 				-- Goliath pioneer squads (carrier vehicles sdkfz302 / sdkfz303b are crew-less and not_for_player_sale):

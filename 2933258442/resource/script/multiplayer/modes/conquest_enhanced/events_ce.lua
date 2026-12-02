@@ -14,7 +14,7 @@ enableAiDrugEnhancements = 0.20
 -- that var is above 0, so a failed roll leaves it at 0.
 enableConvoyEvent = 10.20
 convoyAcceptableLossesMin = 3
-convoyAcceptableLossesMax = 6
+convoyAcceptableLossesMax = 5
 
 -- Defaults live here so this file works without edits to runtime_config.lua.
 -- Move the table there if you prefer all tuning values in one place.

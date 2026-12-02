@@ -23,7 +23,7 @@ local unitRoles = {"Artillery", "Breakthrough"}
 -- Specific unit names (from roster files like conquest.ger) that should use the waypoint graph
 local shouldFollowWaypointUnitNames = { hetzer = true }
 -- Specific unit names (from roster files like conquest.ger) that should skip the waypoint graph
-local exemptUnitNames = { sdkfz234_4 = true, sdkfz251d_22 = true, t30_hmc = true }
+local exemptUnitNames = { sdkfz234_4 = true, sdkfz251d_22 = true, t30_hmc = true, sdkfz10_pak38 = true }
 local AIR_DEFENSE_ROLE = "AirDefense"
 local ENABLE_WAYPOINT_GRAPH = "enable_waypoint_graph"
 

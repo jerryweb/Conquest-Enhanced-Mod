@@ -100,6 +100,7 @@
 			{tags add "convoy_route_pointer"}
 		}
 	}
+
 }
 
 {"map_point_conquest"
@@ -111,7 +112,11 @@
 				}
 			)   
 		}
-    }
+   }
+
+   {on "spawn_ce_tractor_mp" 
+		{spawn "ce_tractor_mp" random_position 20 random_orientation constrain_after_dir}
+	}
 }
 
 {"hedgehog_service"
