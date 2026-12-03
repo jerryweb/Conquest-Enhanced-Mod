@@ -1,3 +1,5 @@
+; File created by Hawka
+;==========================================================================================================
 ; Generated from CEWeather.Presets by tools/generate_weather_cases.py.
 ; Edit the Lua arrays and regenerate this file. Transition time is in seconds.
 ; Each season/pool combination is tested exactly once; selections are the

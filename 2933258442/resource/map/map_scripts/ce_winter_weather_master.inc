@@ -1,3 +1,5 @@
+; File created by Hawka
+;==========================================================================================================
 ; Include at the same location as ce_summer_weather_master.inc.
 ; Helpers stays open; the .mi's existing zones, waypoints and closing brace follow.
 (include "extra_entities.inc")

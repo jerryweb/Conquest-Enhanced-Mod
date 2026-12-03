@@ -1,3 +1,5 @@
+; File created by Hawka
+;==========================================================================================================
 ;============== AI ARTILLERY (CEv3, 3 range classes x 5 flags) ==============
 ; Flow per pass:
 ;   pick one eligible gun -> run the pipeline for its range class:
@@ -27,20 +29,20 @@
 			{selector
 				{source advanced}
 				{group
-				{select
-					{tag
-						{tag possible_enemy_artillery}
+					{select
+						{tag
+							{tag possible_enemy_artillery}
+						}
+						{tag
+							{tag possible_enemy_cannon}
+						}
+						{tag
+							{tag possible_enemy_tank}
+						}
+						{tag
+							{tag possible_enemy_officer}
+						}
 					}
-					{tag
-						{tag possible_enemy_cannon}
-					}
-					{tag
-						{tag possible_enemy_tank}
-					}
-					{tag
-						{tag possible_enemy_officer}
-					}
-				}
 					{include
 						{state
 							{state operatable}
@@ -49,20 +51,20 @@
 							{zone "forward%flag"}
 						}
 					}
-				{exclude
-					{state
-						{state inactive}
+					{exclude
+						{state
+							{state inactive}
+						}
+						{state
+							{state linked}
+						}
+						{state
+							{state dead}
+						}
+						{tag
+							{tag _bot}
+						}
 					}
-					{state
-						{state linked}
-					}
-					{state
-						{state dead}
-					}
-					{tag
-						{tag _bot}
-					}
-				}
 				}
 				{sort
 					{type entity}

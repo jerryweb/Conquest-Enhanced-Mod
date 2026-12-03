@@ -1,3 +1,5 @@
+; File created by Hawka
+;==========================================================================================================
 ; Vanilla var includes
 (include "../multi/dcg_vars.inc")
 

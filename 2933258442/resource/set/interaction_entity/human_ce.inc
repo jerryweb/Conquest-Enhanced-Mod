@@ -13,7 +13,7 @@
 			{add_view "beacon_fx" "beacon_fx" "head" not_manual not_scenario}
 			{delay 3
 				{view start "ai_control_zone_fx"}
-				{if tagged "radio_man"
+				{if tagged "radio_operator"
 					{call "show_radio_icon"}
 				}
 			}
@@ -88,6 +88,7 @@
 
 ; ================= Die Extensions =================
 	{on "die"
+		{view stop "beacon_fx"}
 		{tags remove "possible_enemy_officer"}
 		{kill_delay "pervitin_timer"}
 

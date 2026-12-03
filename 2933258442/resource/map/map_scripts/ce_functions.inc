@@ -481,6 +481,131 @@
 				}
 			}
 
+;============ AI ARTILLERY ========================================
+			{"alert_player_of_signaller"
+				{"switch"
+					{"case"
+						{condition
+							{type rand}
+							{value 0.33}
+						}
+						{"talk"
+							{selector
+								{source advanced}
+								{ignore_captured_by_user 0}
+								{group
+									{select
+										{zone
+											{zone "gamezone"}
+										}
+									}
+									{include
+										{prop
+											{prop human}
+										}
+										{state
+											{state user_control}
+										}
+										{state
+											{state operatable}
+										}
+									}
+									{exclude
+										{state
+											{state dead}
+										}
+										{state
+											{state inactive}
+										}
+									}
+								}
+								{amount 1
+								}
+							}
+							{text "mission/multi/enemy_artillery_signaler_on_field_1"}
+						}
+					}
+					{"case"
+						{condition
+							{type rand}
+							{value 0.33}
+						}
+						{"talk"
+							{selector
+								{source advanced}
+								{ignore_captured_by_user 0}
+								{group
+									{select
+										{zone
+											{zone "gamezone"}
+										}
+									}
+									{include
+										{prop
+											{prop human}
+										}
+										{state
+											{state user_control}
+										}
+										{state
+											{state operatable}
+										}
+									}
+									{exclude
+										{state
+											{state dead}
+										}
+										{state
+											{state inactive}
+										}
+									}
+								}
+								{amount 1
+								}
+							}
+							{text "mission/multi/enemy_artillery_signaler_on_field_2"}
+						}
+					}
+					{"default"
+						{"talk"
+							{selector
+								{source advanced}
+								{ignore_captured_by_user 0}
+								{group
+									{select
+										{zone
+											{zone "gamezone"}
+										}
+									}
+									{include
+										{prop
+											{prop human}
+										}
+										{state
+											{state user_control}
+										}
+										{state
+											{state operatable}
+										}
+									}
+									{exclude
+										{state
+											{state dead}
+										}
+										{state
+											{state inactive}
+										}
+									}
+								}
+								{amount 1
+								}
+							}
+							{text "mission/multi/enemy_artillery_signaler_on_field_3"}
+						}
+					}
+				}
+			}
+
 ;============ AI ORDERS LOGIC  ========================================
 			{"issue_idle_squad_orders"
 				{"delay"

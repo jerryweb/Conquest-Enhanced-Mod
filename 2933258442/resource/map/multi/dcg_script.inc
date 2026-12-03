@@ -13876,7 +13876,7 @@
 									}
 								}
 							}
-							{distance 10}
+							{distance 20}
 						}
 						{"2.entities"
 							{selector
@@ -13897,7 +13897,7 @@
 							}
 							{count
 								{op ">"}
-								{value 10}
+								{value 3}
 							}
 						}
 						{"3.entities"
@@ -14072,7 +14072,7 @@
 												}
 											}
 										}
-										{distance 10}
+										{distance 20}
 									}
 									{"delay"
 										{time 0.1}
@@ -14165,7 +14165,7 @@
 										{tag_add _lua_mi}
 									}
 									{"delay"
-										{time 15}
+										{time 25}
 									}
 									{"squad_dismiss"
 										{squad e_bot_tnt}
@@ -14246,7 +14246,7 @@
 										{tag_remove bot_destroyer}
 									}
 									{"delay"
-										{time 35}
+										{time 15}
 									}
 									{"trigger"
 										{name "ai/ai_tnt_hedgehogs"}
@@ -14517,7 +14517,7 @@
 												{tag_add _lua_mi}
 											}
 											{"delay"
-												{time 15}
+												{time 25}
 											}
 											{"squad_dismiss"
 												{squad e_bot_tnt}
@@ -14598,7 +14598,7 @@
 												{tag_remove bot_destroyer}
 											}
 											{"delay"
-												{time 35}
+												{time 15}
 											}
 											{"trigger"
 												{name "ai/ai_tnt_hedgehogs"}

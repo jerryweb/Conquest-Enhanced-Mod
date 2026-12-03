@@ -100,7 +100,6 @@
 			{tags add "convoy_route_pointer"}
 		}
 	}
-
 }
 
 {"map_point_conquest"
