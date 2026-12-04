@@ -28,7 +28,7 @@ ConquestConfig.RearAttack = ConquestConfig.RearAttack or {
 }
 
 ConquestConfig.AirRaid = ConquestConfig.AirRaid or {
-	Chance = 0.05, -- chance the event happens this match (single roll)
+	Chance = 0.08, -- chance the event happens this match (single roll)
 	DelayMin = 0.5, -- the roll happens this long after prep time ends
 	DelayMax = 6 * 60000,
 	ActiveDelay = 30000,    -- time between the warning and the active variable

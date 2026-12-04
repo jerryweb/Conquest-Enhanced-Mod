@@ -3684,6 +3684,19 @@
 						{mode set}
 						{delay 0}
 					}
+					{## "if"
+						{condition
+							{type cmp_i}
+							{var "tier2$"}
+							{op "=="}
+							{value 0}
+						}
+						{"delete"
+							{selector
+								{tag _escort_troops}
+							}
+						}
+					}
 				}
 			}
 			{"conquest_enhanced_mechanics/convoy/create_convoy_route"
@@ -4278,6 +4291,225 @@
 					{"delay"
 						{time 1}
 					}
+					{"switch"
+						{"case"
+							{condition
+								{type cmp_i}
+								{var "tier2$"}
+								{op ">"}
+								{value 0}
+							}
+							{"placement"
+								{selector
+									{source advanced}
+									{group
+										{select
+											{tag
+												{tag hidden}
+											}
+										}
+										{include
+											{tag
+												{tag _convoy}
+											}
+											{state
+												{state "operatable inhabited"}
+											}
+											{prop
+												{prop vehicle}
+											}
+											{tag
+												{tag _escort_troops}
+											}
+										}
+										{exclude
+											{state
+												{state linked}
+											}
+											{state
+												{state user_control}
+											}
+											{tag
+												{tag _bot}
+											}
+											{prop
+												{prop airborne}
+											}
+										}
+									}
+									{amount 1
+									}
+								}
+								{target
+									{amount 1
+									}
+									{tag convoy_start}
+								}
+								{clone}
+							}
+							{"delay"
+								{time 0.1}
+							}
+							{"entity_state"
+								{selector
+									{source advanced}
+									{group
+										{select
+											{tag
+												{tag _convoy}
+											}
+										}
+										{include
+											{prop
+												{prop vehicle}
+											}
+											{state
+												{state "operatable chassis_work inhabited"}
+											}
+										}
+										{exclude
+											{tag
+												{tag _convoy_on_mission}
+											}
+											{state
+												{state user_control}
+											}
+											{tag
+												{tag _bot}
+											}
+											{tag
+												{tag selected_convoy}
+											}
+										}
+									}
+								}
+								{tag_add selected_convoy}
+							}
+							{"delay"
+								{time 0.5}
+							}
+							{"select"
+								{amount 1
+								}
+								{tag selected_convoy}
+								{zone "gamezone"}
+								{type vehicle}
+								{state inhabited}
+							}
+							{"delay"
+								{time 0.5}
+							}
+							{"effect"
+								{selector
+									{source current}
+								}
+								{effect show_convoy_icon}
+							}
+							{"ables"
+								{selector
+									{source current}
+								}
+								{remove "crew select emit_passangers_on_enemy"}
+							}
+							{"actor_state"
+								{selector
+									{source current}
+								}
+								{fire_mode return}
+								{move_mode hold}
+								{movement
+									{speed_kph 15}
+									{max_speed_kph 15}
+								}
+							}
+							{"switch"
+								{"case"
+									{condition
+										{type entities}
+										{selector
+											{tag convoy_dest}
+											{zone "fpc1"}
+										}
+									}
+									{"actor_to_waypoint"
+										{selector
+											{source current}
+										}
+										{waypoint "1"}
+									}
+								}
+								{"case"
+									{condition
+										{type entities}
+										{selector
+											{tag convoy_dest}
+											{zone "fpc2"}
+										}
+									}
+									{"actor_to_waypoint"
+										{selector
+											{source current}
+										}
+										{waypoint "2"}
+									}
+								}
+								{"case"
+									{condition
+										{type entities}
+										{selector
+											{tag convoy_dest}
+											{zone "fpc3"}
+										}
+									}
+									{"actor_to_waypoint"
+										{selector
+											{source current}
+										}
+										{waypoint "3"}
+									}
+								}
+								{"case"
+									{condition
+										{type entities}
+										{selector
+											{tag convoy_dest}
+											{zone "fpc4"}
+										}
+									}
+									{"actor_to_waypoint"
+										{selector
+											{source current}
+										}
+										{waypoint "4"}
+									}
+								}
+								{"default"
+									{"actor_to_waypoint"
+										{selector
+											{source current}
+										}
+										{waypoint "5"}
+									}
+								}
+							}
+							{"delay"
+								{time 0.1}
+							}
+							{"entity_state"
+								{selector
+									{source current}
+								}
+								{tag_add _convoy_on_mission}
+								{tag_remove selected_convoy}
+							}
+							{"delay"
+								{time 17}
+							}
+						}
+					}
+					{"delay"
+						{time 1}
+					}
 					{"loop" 3
 						{"placement"
 							{selector
@@ -4311,6 +4543,9 @@
 										}
 										{prop
 											{prop airborne}
+										}
+										{tag
+											{tag _escort_troops}
 										}
 									}
 								}
@@ -4376,40 +4611,16 @@
 						{"delay"
 							{time 0.5}
 						}
-						{"switch"
-							{"case"
-								{condition
-									{type cmp_i}
-									{var "tier2$"}
-									{op "=="}
-									{value 1}
-								}
-								{"if"
-									{condition
-										{type rand}
-										{value 0.15}
-									}
-									{"entity_state"
-										{selector
-											{source current}
-										}
-										{tag_add _contains_ammo}
-									}
-								}
+						{"if"
+							{condition
+								{type rand}
+								{value 0.05}
 							}
-							{"default"
-								{"if"
-									{condition
-										{type rand}
-										{value 0.05}
-									}
-									{"entity_state"
-										{selector
-											{source current}
-										}
-										{tag_add _contains_ammo}
-									}
+							{"entity_state"
+								{selector
+									{source current}
 								}
+								{tag_add _contains_ammo}
 							}
 						}
 						{"delay"
@@ -4420,22 +4631,6 @@
 								{source current}
 							}
 							{effect show_convoy_icon}
-						}
-						{## "action"
-							{selector
-								{source current}
-							}
-							{drop "orders sensor senseless"}
-							{action move}
-							{target
-								{amount 1
-								}
-								{tag convoy_path}
-								{zone "combat"}
-							}
-						}
-						{## "delay"
-							{time 0.1}
 						}
 						{"ables"
 							{selector
@@ -4604,7 +4799,7 @@
 								{tag convoy_dest}
 								{zone "combat"}
 							}
-							{distance 20}
+							{distance 25}
 						}
 					}
 				}
@@ -5005,6 +5200,9 @@
 										{tag
 											{tag _bot}
 										}
+										{tag
+											{tag _escort_troops}
+										}
 									}
 								}
 								{group
@@ -5021,6 +5219,9 @@
 									{exclude
 										{state
 											{state user_control}
+										}
+										{tag
+											{tag _escort_troops}
 										}
 									}
 								}
@@ -5062,6 +5263,9 @@
 									{tag
 										{tag _bot}
 									}
+									{tag
+										{tag _escort_troops}
+									}
 								}
 							}
 							{group
@@ -5078,6 +5282,9 @@
 								{exclude
 									{state
 										{state user_control}
+									}
+									{tag
+										{tag _escort_troops}
 									}
 								}
 							}
@@ -5206,7 +5413,7 @@
 			}
 			{"conquest_enhanced_mechanics/convoy/convoy_almost_done_warning"
 				{condition
-					{expression "!2 & 3 & 4 & !5"}
+					{expression "!2 & 3 & !4 & !5"}
 					{terms
 						{"1.cmp_i"
 							{var "acceptable_convoy_losses$"}
@@ -5260,7 +5467,7 @@
 						{delay 0}
 					}
 				}
-			}			
+			}
 			{"conquest_enhanced_mechanics/convoy/convoy_delivered_supplies_warning"
 				{condition
 					{expression "1 & !2"}
@@ -5354,7 +5561,7 @@
 									{tag player}
 									{type human}
 								}
-								{text "mission/multi/convoy_complete_reward_alert"}
+								{text "mission/multi/convoy_complete_reqard_alert"}
 							}
 						}
 					}
