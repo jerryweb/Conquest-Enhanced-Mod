@@ -15,7 +15,19 @@
 				("spawn_waypoint_poles_x4")
 			)   
 		}
-    }
+   }
+
+   {on "spawn_green_pointer_for_prep"
+		{spawn "pointer_green"
+			{tags add "convoy_route_prep_pointer"}
+		}
+	}
+
+	{on "spawn_green_pointer_for_convoy"
+		{spawn "pointer_green"
+			{tags add "convoy_route_pointer"}
+		}
+	}
 }
 
 {"mine_sign"
@@ -76,6 +88,18 @@
 		("spawn_object_for_defense" object("hedgehog"))
 		("spawn_object_for_defense" object("hedgehog"))
 	}
+
+	{on "spawn_green_pointer_for_prep"
+		{spawn "pointer_green"
+			{tags add "convoy_route_prep_pointer"}
+		}
+	}
+
+	{on "spawn_green_pointer_for_convoy"
+		{spawn "pointer_green"
+			{tags add "convoy_route_pointer"}
+		}
+	}
 }
 
 {"map_point_conquest"
@@ -87,7 +111,11 @@
 				}
 			)   
 		}
-    }
+   }
+
+   {on "spawn_ce_tractor_mp" 
+		{spawn "ce_tractor_mp" random_position 20 random_orientation constrain_after_dir}
+	}
 }
 
 {"hedgehog_service"

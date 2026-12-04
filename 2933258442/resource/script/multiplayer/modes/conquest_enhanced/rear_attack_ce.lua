@@ -38,7 +38,10 @@ end
 function ConquestRearAttack.Init()
 	eventActive = false
 
-	if not ConquestState.botDefender then
+	-- The convoy event takes priority: no rear attack while it is active.
+	local convoyActive = ConquestContext.IsConvoyEventActive and ConquestContext.IsConvoyEventActive()
+
+	if not ConquestState.botDefender and not convoyActive then
 		local rearAttackChance = math.random()
 		print("Print: rear attack event chance =", rearAttackChance)
 		eventActive = rearAttackChance < GetPlan().EventChance

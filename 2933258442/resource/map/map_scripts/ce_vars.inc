@@ -1,3 +1,5 @@
+; File created by Hawka
+;==========================================================================================================
 ; Vanilla var includes
 (include "../multi/dcg_vars.inc")
 
@@ -24,3 +26,5 @@
 	{"weather_pool_selected"}
 	{"weather_change_pending"}
 
+	{"convoy_wave_count"}
+	{"acceptable_convoy_losses"}

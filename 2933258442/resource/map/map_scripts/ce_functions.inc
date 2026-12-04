@@ -481,6 +481,131 @@
 				}
 			}
 
+;============ AI ARTILLERY ========================================
+			{"alert_player_of_signaller"
+				{"switch"
+					{"case"
+						{condition
+							{type rand}
+							{value 0.33}
+						}
+						{"talk"
+							{selector
+								{source advanced}
+								{ignore_captured_by_user 0}
+								{group
+									{select
+										{zone
+											{zone "gamezone"}
+										}
+									}
+									{include
+										{prop
+											{prop human}
+										}
+										{state
+											{state user_control}
+										}
+										{state
+											{state operatable}
+										}
+									}
+									{exclude
+										{state
+											{state dead}
+										}
+										{state
+											{state inactive}
+										}
+									}
+								}
+								{amount 1
+								}
+							}
+							{text "mission/multi/enemy_artillery_signaler_on_field_1"}
+						}
+					}
+					{"case"
+						{condition
+							{type rand}
+							{value 0.33}
+						}
+						{"talk"
+							{selector
+								{source advanced}
+								{ignore_captured_by_user 0}
+								{group
+									{select
+										{zone
+											{zone "gamezone"}
+										}
+									}
+									{include
+										{prop
+											{prop human}
+										}
+										{state
+											{state user_control}
+										}
+										{state
+											{state operatable}
+										}
+									}
+									{exclude
+										{state
+											{state dead}
+										}
+										{state
+											{state inactive}
+										}
+									}
+								}
+								{amount 1
+								}
+							}
+							{text "mission/multi/enemy_artillery_signaler_on_field_2"}
+						}
+					}
+					{"default"
+						{"talk"
+							{selector
+								{source advanced}
+								{ignore_captured_by_user 0}
+								{group
+									{select
+										{zone
+											{zone "gamezone"}
+										}
+									}
+									{include
+										{prop
+											{prop human}
+										}
+										{state
+											{state user_control}
+										}
+										{state
+											{state operatable}
+										}
+									}
+									{exclude
+										{state
+											{state dead}
+										}
+										{state
+											{state inactive}
+										}
+									}
+								}
+								{amount 1
+								}
+							}
+							{text "mission/multi/enemy_artillery_signaler_on_field_3"}
+						}
+					}
+				}
+			}
+
 ;============ AI ORDERS LOGIC  ========================================
 			{"issue_idle_squad_orders"
 				{"delay"
@@ -852,7 +977,7 @@
 					{name "ce_event_sabotage"}
 				}
 				{"sound"
-					{name "mission/task_new"}
+					{name "mission/ping_scenario"}
 				}
 			}
 			{"show_ai_drug_objective"
@@ -860,7 +985,7 @@
 					{name "ce_event_ai_drugs"}
 				}
 				{"sound"
-					{name "mission/task_new"}
+					{name "mission/ping_scenario"}
 				}
 			}
 			{"show_rear_attack_objective"
@@ -868,7 +993,7 @@
 					{name "ce_event_rear_attack"}
 				}
 				{"sound"
-					{name "mission/task_new"}
+					{name "mission/ping_scenario"}
 				}
 			}
 			{"complete_sabotage_objective"
@@ -887,6 +1012,308 @@
 				{"task"
 					{name "ce_event_rear_attack"}
 					{state complete}
+				}
+			}
+
+			{"show_defend_convoy_task"
+				{"task"
+					{name "defend_convoy"}
+				}
+				{"sound"
+					{name "mission/task_new"}
+				}
+			}
+			{"show_prep_convoy_defenses_task"
+				{"task"
+					{name "prep_convoy_defenses"}
+				}
+				{"sound"
+					{name "mission/task_new"}
+				}
+			}
+			{"complete_prep_convoy_defenses"
+				{"task"
+					{name "prep_convoy_defenses"}
+					{state complete}
+				}
+				{"sound"
+					{name "mission/task_complete"}
+				}
+			}
+			{"complete_defend_convoy_task"
+				{"task"
+					{name "defend_convoy"}
+					{state complete}
+				}
+				{"sound"
+					{name "mission/task_fulfilled"}
+				}
+				{"objective_progress"
+					{hide}
+					{set 0}
+					{add 0}
+					{title "mission/multi/acceptable_convoy_losses_1_label"}
+				}
+				{"delay"
+					{time 1}
+				}
+				{"effect"
+					{selector
+						{source standart}
+						{amount 1
+						}
+						{tag player_spawn}
+					}
+					{effect spawn_ce_tractor_mp}
+				}
+			}
+			{"fail_defend_convoy_task"
+				{"task"
+					{name "defend_convoy"}
+					{state fail}
+				}
+				{"sound"
+					{name "mission/task_fail"}
+				}
+			}
+			{"set_convoy_losses_counter"
+				{"switch"
+					{"case"
+						{condition
+							{type cmp_i}
+							{var "acceptable_convoy_losses$"}
+							{op "=="}
+							{value 12}
+						}
+						{"objective_progress"
+							{set 0}
+							{add 0}
+							{title "mission/multi/acceptable_convoy_losses_12_label"}
+						}
+					}
+					{"case"
+						{condition
+							{type cmp_i}
+							{var "acceptable_convoy_losses$"}
+							{op "=="}
+							{value 11}
+						}
+						{"objective_progress"
+							{hide}
+							{set 0}
+							{add 0}
+							{title "mission/multi/acceptable_convoy_losses_12_label"}
+						}
+						{"objective_progress"
+							{set 0}
+							{add 0}
+							{title "mission/multi/acceptable_convoy_losses_11_label"}
+						}
+					}
+					{"case"
+						{condition
+							{type cmp_i}
+							{var "acceptable_convoy_losses$"}
+							{op "=="}
+							{value 10}
+						}
+						{"objective_progress"
+							{hide}
+							{set 0}
+							{add 0}
+							{title "mission/multi/acceptable_convoy_losses_11_label"}
+						}
+						{"objective_progress"
+							{set 0}
+							{add 0}
+							{title "mission/multi/acceptable_convoy_losses_10_label"}
+						}
+					}
+					{"case"
+						{condition
+							{type cmp_i}
+							{var "acceptable_convoy_losses$"}
+							{op "=="}
+							{value 9}
+						}
+						{"objective_progress"
+							{hide}
+							{set 0}
+							{add 0}
+							{title "mission/multi/acceptable_convoy_losses_10_label"}
+						}
+						{"objective_progress"
+							{set 0}
+							{add 0}
+							{title "mission/multi/acceptable_convoy_losses_9_label"}
+						}
+					}
+					{"case"
+						{condition
+							{type cmp_i}
+							{var "acceptable_convoy_losses$"}
+							{op "=="}
+							{value 8}
+						}
+						{"objective_progress"
+							{hide}
+							{set 0}
+							{add 0}
+							{title "mission/multi/acceptable_convoy_losses_9_label"}
+						}
+						{"objective_progress"
+							{set 0}
+							{add 0}
+							{title "mission/multi/acceptable_convoy_losses_8_label"}
+						}
+					}
+					{"case"
+						{condition
+							{type cmp_i}
+							{var "acceptable_convoy_losses$"}
+							{op "=="}
+							{value 7}
+						}
+						{"objective_progress"
+							{hide}
+							{set 0}
+							{add 0}
+							{title "mission/multi/acceptable_convoy_losses_8_label"}
+						}
+						{"objective_progress"
+							{set 0}
+							{add 0}
+							{title "mission/multi/acceptable_convoy_losses_7_label"}
+						}
+					}
+					{"case"
+						{condition
+							{type cmp_i}
+							{var "acceptable_convoy_losses$"}
+							{op "=="}
+							{value 6}
+						}
+						{"objective_progress"
+							{hide}
+							{set 0}
+							{add 0}
+							{title "mission/multi/acceptable_convoy_losses_7_label"}
+						}
+						{"objective_progress"
+							{set 0}
+							{add 0}
+							{title "mission/multi/acceptable_convoy_losses_6_label"}
+						}
+					}
+					{"case"
+						{condition
+							{type cmp_i}
+							{var "acceptable_convoy_losses$"}
+							{op "=="}
+							{value 5}
+						}
+						{"objective_progress"
+							{hide}
+							{set 0}
+							{add 0}
+							{title "mission/multi/acceptable_convoy_losses_6_label"}
+						}
+						{"objective_progress"
+							{set 0}
+							{add 0}
+							{title "mission/multi/acceptable_convoy_losses_5_label"}
+						}
+					}
+					{"case"
+						{condition
+							{type cmp_i}
+							{var "acceptable_convoy_losses$"}
+							{op "=="}
+							{value 4}
+						}
+						{"objective_progress"
+							{hide}
+							{set 0}
+							{add 0}
+							{title "mission/multi/acceptable_convoy_losses_5_label"}
+						}
+						{"objective_progress"
+							{set 0}
+							{add 0}
+							{title "mission/multi/acceptable_convoy_losses_4_label"}
+						}
+					}
+					{"case"
+						{condition
+							{type cmp_i}
+							{var "acceptable_convoy_losses$"}
+							{op "=="}
+							{value 3}
+						}
+						{"objective_progress"
+							{hide}
+							{set 0}
+							{add 0}
+							{title "mission/multi/acceptable_convoy_losses_4_label"}
+						}
+						{"objective_progress"
+							{set 0}
+							{add 0}
+							{title "mission/multi/acceptable_convoy_losses_3_label"}
+						}
+					}
+					{"case"
+						{condition
+							{type cmp_i}
+							{var "acceptable_convoy_losses$"}
+							{op "=="}
+							{value 2}
+						}
+						{"objective_progress"
+							{hide}
+							{set 0}
+							{add 0}
+							{title "mission/multi/acceptable_convoy_losses_3_label"}
+						}
+						{"objective_progress"
+							{set 0}
+							{add 0}
+							{title "mission/multi/acceptable_convoy_losses_2_label"}
+						}
+					}
+					{"case"
+						{condition
+							{type cmp_i}
+							{var "acceptable_convoy_losses$"}
+							{op "=="}
+							{value 1}
+						}
+						{"objective_progress"
+							{hide}
+							{set 0}
+							{add 0}
+							{title "mission/multi/acceptable_convoy_losses_2_label"}
+						}
+						{"objective_progress"
+							{set 0}
+							{add 0}
+							{title "mission/multi/acceptable_convoy_losses_1_label"}
+						}
+					}
+					{"case"
+						{condition
+							{type cmp_i}
+							{var "acceptable_convoy_losses$"}
+							{op "=="}
+							{value 0}
+						}
+						{"objective_progress"
+							{hide}
+							{set 0}
+							{add 0}
+							{title "mission/multi/acceptable_convoy_losses_1_label"}
+						}
+					}
 				}
 			}
 

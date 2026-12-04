@@ -371,15 +371,6 @@
 						{amount 1
 						}
 					}
-					{## "delay"
-						{time 0.2}
-					}
-					{## "entity_state"
-						{selector
-							{source current}
-						}
-						{tag_add _lua_mi}
-					}
 					{"delay"
 						{time 0.2}
 					}
@@ -1276,7 +1267,7 @@
 			}
 			{"ai_logic/frag_grenade_spam"
 				{condition
-					{expression "(1 & 3) | (2 & !3 & 4)"}
+					{type 1}
 					{terms
 						{"1.see_actors"
 							{selector
@@ -1329,8 +1320,11 @@
 								{source advanced}						
 								{group
 									{select
-										{zone
-											{zone "combat"}
+										{tag
+											{tag _user}
+										}
+										{tag
+											{tag _ai_support_inf}
 										}
 									}
 									{include
@@ -1357,15 +1351,12 @@
 										{player
 											{player "0"}
 										}
-										{player
-											{player "1"}
-										}
 									}
 								}
 								{group
 									{select
-										{zone
-											{zone "combat"}
+										{tag
+											{tag _user}
 										}
 									}
 									{include
@@ -1389,161 +1380,12 @@
 										{player
 											{player "0"}
 										}
-										{player
-											{player "1"}
-										}
 									}
 								}
 							}
 							{distance
 								{mode in_range}
-								{min 5}
-								{max 26}
-							}
-							{detection located}
-						}
-						{"2.cmp_i"
-							{var "garrison_end$"}
-							{op "=="}
-							{value 1}
-						}
-						{"3.cmp_i"
-							{var "user_is_defender$"}
-							{op "=="}
-							{value 1}
-						}
-						{"4.see_actors"
-							{selector
-								{source advanced}
-								{group
-									{select
-										{tag
-											{tag _bot}
-										}
-									}
-									{include
-										{with_item
-											{type amount}
-											{item "fg"}
-											{min 1}
-										}
-										{state
-											{state operatable}
-										}
-										{prop
-											{prop human}
-										}
-									}
-									{exclude
-										{state
-											{state dead}
-										}
-										{state
-											{state inactive}
-										}
-										{state
-											{state user_control}
-										}
-										{state
-											{state linked}
-										}
-										{tag
-											{tag _lua_mi}
-										}
-										{tag
-											{tag repairing}
-										}
-										{tag
-											{tag reloading}
-										}
-									}
-								}
-							}
-							{enemy
-								{source advanced}
-								{group
-									{select
-										{zone
-											{zone "combat"}
-										}
-									}
-									{include
-										{prop
-											{prop human}
-										}
-										{state
-											{state operatable}
-										}
-									}
-									{exclude
-										{state
-											{state dead}
-										}
-										{state
-											{state inactive}
-										}
-										{state
-											{state linked}
-										}
-										{tag
-											{tag _bot}
-										}
-										{tag
-											{tag cmp_def}
-										}
-										{player
-											{player "0"}
-										}
-										{player
-											{player "1"}
-										}
-										{player
-											{player "3"}
-										}
-									}
-								}
-								{group
-									{select
-										{zone
-											{zone "combat"}
-										}
-									}
-									{include
-										{prop
-											{prop cannon}
-										}
-										{state
-											{state "operatable inhabited"}
-										}
-									}
-									{exclude
-										{state
-											{state linked}
-										}
-										{state
-											{state inactive}
-										}
-										{tag
-											{tag cmp_mg}
-										}
-										{tag
-											{tag _bot}
-										}
-										{player
-											{player "0"}
-										}
-										{player
-											{player "1"}
-										}
-										{player
-											{player "3"}
-										}
-									}
-								}
-							}
-							{distance
-								{mode in_range}
-								{min 5}
+								{min 2}
 								{max 26}
 							}
 							{detection located}
@@ -1613,6 +1455,14 @@
 								{enemy
 									{source advanced}
 									{group
+										{select
+											{tag
+												{tag _user}
+											}
+											{tag
+												{tag _ai_support_inf}
+											}
+										}
 										{include
 											{prop
 												{prop human}
@@ -1637,12 +1487,14 @@
 											{player
 												{player "0"}
 											}
-											{player
-												{player "1"}
-											}
 										}
 									}
 									{group
+										{select
+											{tag
+												{tag _user}
+											}
+										}
 										{include
 											{prop
 												{prop cannon}
@@ -1664,15 +1516,12 @@
 											{player
 												{player "0"}
 											}
-											{player
-												{player "1"}
-											}
 										}
 									}
 								}
 								{distance
 									{mode in_range}
-									{min 5}
+									{min 2}
 									{max 26}
 								}
 								{detection located}
@@ -1850,7 +1699,7 @@
 						{tag_remove _ap_grenade_target}
 					}
 					{"delay"
-						{time 2.5}
+						{time 0.5}
 					}
 					{"trigger"
 						{name "ai_logic/frag_grenade_spam"}
@@ -2490,6 +2339,337 @@
 					}
 					{"trigger"
 						{name "ai_logic/paratrooper_orders"}
+					}
+				}
+			}
+			{"ai_logic/signaller_target_enemy"
+				{condition
+					{terms
+						{"1.see_actors"
+							{selector
+								{source advanced}
+								{group
+									{select
+										{tag
+											{tag ai_signaller}
+										}
+									}
+									{include
+										{prop
+											{prop human}
+										}
+										{state
+											{state operatable}
+										}
+										{with_item
+											{type existance}
+											{item "ai_flare_pistol"}
+										}
+									}
+									{exclude
+										{state
+											{state dead}
+										}
+										{state
+											{state user_control}
+										}
+										{tag
+											{tag _fall_back_to_reload}
+										}
+										{state
+											{state inactive}
+										}
+										{state
+											{state linked}
+										}
+									}
+								}
+							}
+							{enemy
+								{source advanced}
+								{group
+									{select
+										{tag
+											{tag _user}
+										}
+										{tag
+											{tag _ai_support_inf}
+										}
+									}
+									{include
+										{state
+											{state operatable}
+										}
+										{zone
+											{zone "gamezone"}
+										}
+									}
+									{exclude
+										{state
+											{state dead}
+										}
+										{state
+											{state inactive}
+										}
+										{state
+											{state linked}
+										}
+									}
+								}
+							}
+							{distance
+								{mode near_than}
+								{meters 118}
+							}
+							{detection located}
+						}
+					}
+				}
+				{actions
+					{"delay"
+						{time 0.1}
+					}
+					{"if"
+						{condition
+							{type see_actors}
+							{selector
+								{source advanced}
+								{group
+									{select
+										{tag
+											{tag ai_signaller}
+										}
+									}
+									{include
+										{prop
+											{prop human}
+										}
+										{state
+											{state operatable}
+										}
+										{with_item
+											{type existance}
+											{item "ai_flare_pistol"}
+										}
+									}
+									{exclude
+										{state
+											{state dead}
+										}
+										{state
+											{state user_control}
+										}
+										{tag
+											{tag _fall_back_to_reload}
+										}
+										{state
+											{state inactive}
+										}
+										{state
+											{state linked}
+										}
+									}
+								}
+							}
+							{enemy
+								{source advanced}
+								{group
+									{select
+										{tag
+											{tag _user}
+										}
+										{tag
+											{tag _ai_support_inf}
+										}
+									}
+									{include
+										{state
+											{state operatable}
+										}
+										{zone
+											{zone "gamezone"}
+										}
+									}
+									{exclude
+										{state
+											{state dead}
+										}
+										{state
+											{state inactive}
+										}
+										{state
+											{state linked}
+										}
+									}
+								}
+							}
+							{distance
+								{mode near_than}
+								{meters 118}
+							}
+							{detection located}
+							{tag
+								{"tag pair"}
+								{"for selector" _signaller_select_for_action}
+								{"for enemy" _signaller_target}
+							}
+						}
+						{"delay"
+							{time 0.1}
+						}
+						{"select"
+							{amount 1
+							}
+							{tag _signaller_select_for_action}
+							{type human}
+							{state operatable}
+						}
+						{"delay"
+							{time 0.1}
+						}
+						{"entity_state"
+							{selector
+								{source current}
+							}
+							{tag_add _lua_mi}
+						}
+						{"actor_state"
+							{selector
+								{source current}
+							}
+							{drop "orders sensor senseless"}
+						}
+						{"inventory"
+							{selector
+								{source current}
+							}
+							{action take}
+							{item "ai_flare_pistol"}
+						}
+						{"delay"
+							{time 3}
+						}
+						{"action"
+							{selector
+								{source current}
+							}
+							{drop orders}
+							{action attack_ground}
+							{target
+								{amount 1
+								}
+								{tag _signaller_target}
+								{zone "gamezone"}
+								{state "not dead"}
+							}
+						}
+						{"delay"
+							{time 5}
+						}
+						{"action"
+							{selector
+								{source current}
+							}
+							{drop orders}
+							{action cancel}
+							{target
+								{source advanced}
+								{group
+									{select
+										{tag
+											{tag spawn_anchor}
+										}
+									}
+								}
+								{sort
+									{type entity}
+									{entity
+										{amount 1
+										}
+										{tag _signaller_target}
+										{zone "gamezone"}
+										{type human}
+										{state "not dead"}
+									}
+								}
+								{amount 1
+								}
+							}
+						}
+						{"delay"
+							{time 0.5}
+						}
+						{"action"
+							{selector
+								{source current}
+							}
+							{drop orders}
+							{action move}
+							{target
+								{source advanced}
+								{group
+									{select
+										{tag
+											{tag spawn_anchor}
+										}
+									}
+								}
+								{sort
+									{type entity}
+									{entity
+										{amount 1
+										}
+										{tag _signaller_target}
+										{zone "gamezone"}
+										{type human}
+										{state "not dead"}
+									}
+								}
+								{amount 1
+								}
+							}
+						}
+						{"delay"
+							{time 0.5}
+						}
+						{"actor_state"
+							{selector
+								{source current}
+							}
+							{movement
+								{speed assault}
+								{kind fast}
+								{type normal}
+							}
+						}
+						{"effect"
+							{selector
+								{source current}
+							}
+							{effect signaller_retreat_to_reload}
+						}
+						{"delay"
+							{time 0.5}
+						}
+						{"entity_state"
+							{selector
+								{source current}
+							}
+							{tag_add _fall_back_to_reload}
+							{tag_remove _signaller_select_for_action}
+						}
+						{"entity_state"
+							{selector
+								{tag _signaller_target}
+							}
+							{tag_remove _signaller_target}
+						}
+					}
+					{"delay"
+						{time 5}
+					}
+					{"trigger"
+						{name "ai_logic/signaller_target_enemy"}
 					}
 				}
 			}
@@ -3486,6 +3666,9 @@
 											{tag
 												{tag possible_enemy_officer}
 											}
+											{tag
+												{tag _convoy}
+											}
 										}
 										{include
 											{state
@@ -3529,6 +3712,9 @@
 											}
 											{tag
 												{tag possible_enemy_officer}
+											}
+											{tag
+												{tag _convoy}
 											}
 										}
 										{include

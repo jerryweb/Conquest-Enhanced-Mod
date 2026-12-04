@@ -23,6 +23,11 @@
     }
 
 ;============= Vanilla and Overloaded Functions =============
+    {on spawn
+        {add_view "documents" "documents" "body"}
+        {add_view "fuel" "fuel" "body"}
+    }
+
     {on break
         {if not tagged "exploded"
             {if component "body"
@@ -41,19 +46,27 @@
         }
     }
 
-    {on crew out    
+    {on crew out
+        ;// for ai support transport vehicles that are not in a convoy
         {if not user_control
             {if prop "multi_board"
                 {if prop "truck"
-                    {if not crew_in_place "seat1"
-                        {delay 3 {tags add "_ai_veh_empty"}}
-                        ;// for ai support transport vehicles
-                        {if tagged "no_scavenge"
-                            {hide 5}
+                    {if not tagged "_convoy"
+                        {if not crew_in_place "seat1"
+                            {delay 3 {tags add "_ai_veh_empty"}}
+                            {if tagged "no_scavenge"
+                                {hide 5}
+                            }
                         }
                     }
                 }
             }            
+        else user_control
+            {if prop "drop_plane"
+                {if not crew_in_place "seat1"
+                    {hide 25}
+                }
+            }
         }
     }
 
@@ -73,6 +86,12 @@
             }
         }
     }   
+
+    {on operatable off
+        {if tagged "_convoy"
+            {call "remove_convoy_settings"}
+        }
+    }
 ; ================= CE Functions ===========================
     {on "smoke_for_test"
         {add_view "smoke_yellow_norm" "smoke" "root"}
@@ -109,8 +128,12 @@
     }
 
     {on "hide_transports"
+        ;{drop_orders}
         {tags remove "_transport_rtb"}
-        {hide 5}      
+        {if tagged "convoy_to_safety"
+            {tags remove "convoy_to_safety"}
+        }     
+        {hide 5}       
     }
 
     {on "ce_build_ai_cannon_sandbags"
@@ -125,7 +148,115 @@
         }
     }
 
+    {on "show_convoy_icon"       
+        {if tagged "_escort_troops"
+            {add_view "mp_enemy" "mp_enemy" "body"}
+            {view start "mp_enemy"}
+            {delay 20
+                {able emit_passangers_on_enemy 1}
+            }
+        else
+            {add_view "mp_defend" "mp_defend" "body"}
+            {view start "mp_defend"}
+            {if tagged "_contains_ammo"
+                {view start "ammo"}
+            }
+        }     
+    }
+
+    {on "remove_convoy_settings"
+        {view stop "fuel"}    
+        {view stop "ammo"}
+        {view stop "documents"}
+        {view stop "mp_enemy"}
+        ;{tags remove "_convoy"}
+        {tags remove "_contains_ammo"}
+        {tags remove "_convoy_to_safety"}
+        {tags remove "_convoy_on_mission"}
+    }
+
+    {on "spawn_crate_from_convoy"
+        {if tagged "ger"
+            {spawn "inf_crate_ger" offset 0 200 0 random_position 100 constrain_after_dir random_orientation
+                {tags add "_supplies_dropped"}
+                {spawn "ammo" "basis"
+                    {delay 25  {hide 5}}
+                }
+            }
+            {spawn "inf_crate_ger" offset 0 -200 0 random_position 100 constrain_after_dir random_orientation
+                {tags add "_supplies_dropped"}
+                {spawn "ammo" "basis"
+                    {delay 25  {hide 5}}
+                }
+            }
+        else tagged "rus"
+            {spawn "inf_crate_rus" offset 0 200 0 random_position 100 constrain_after_dir random_orientation
+                {tags add "_supplies_dropped"}
+                {spawn "ammo" "basis"
+                    {delay 25  {hide 5}}
+                }
+            }
+            {spawn "inf_crate_rus" offset 0 -200 0 random_position 100 constrain_after_dir random_orientation
+                {tags add "_supplies_dropped"}
+                {spawn "ammo" "basis"
+                    {delay 25  {hide 5}}
+                }
+            }
+        else tagged "fin"
+            {spawn "inf_crate_fin" offset 0 200 0 random_position 100 constrain_after_dir random_orientation
+                {tags add "_supplies_dropped"}
+                {spawn "ammo" "basis"
+                    {delay 25  {hide 5}}
+                }
+            }
+            {spawn "inf_crate_fin" offset 0 -200 0 random_position 100 constrain_after_dir random_orientation
+                {tags add "_supplies_dropped"}
+                {spawn "ammo" "basis"
+                    {delay 25  {hide 5}}
+                }
+            }
+        else tagged "usa"
+            {spawn "inf_crate_usa" offset 0 200 0 random_position 100 constrain_after_dir random_orientation
+                {tags add "_supplies_dropped"}
+                {spawn "ammo" "basis"
+                    {delay 25  {hide 5}}
+                }
+            }
+            {spawn "inf_crate_usa" offset 0 -200 0 random_position 100 constrain_after_dir random_orientation
+                {tags add "_supplies_dropped"}
+                {spawn "ammo" "basis"
+                    {delay 25  {hide 5}}
+                }
+            }
+        else tagged "eng"
+            {spawn "inf_crate_eng" offset 0 200 0 random_position 100 constrain_after_dir random_orientation
+                {tags add "_supplies_dropped"}
+                {spawn "ammo" "basis"
+                    {delay 25  {hide 5}}
+                }
+            }
+            {spawn "inf_crate_eng" offset 0 -200 0 random_position 100 constrain_after_dir random_orientation
+                {tags add "_supplies_dropped"}
+                {spawn "ammo" "basis"
+                    {delay 25  {hide 5}}
+                }
+            }
+        }
+
+        {tags remove "_contains_ammo"}
+        {view stop "ammo"}
+    }
+
 (include "veh_sandbags.inc")
 }
 
 (include "radio_vehicle_tagging.inc")
+
+{"ce_tractor_mp"
+    {on spawn
+         {spawn "mp_watchout"
+            {delay 60  {hide 5}}
+         }
+         {tags add "ce_tractor_mp"} 
+    }
+}

@@ -240,9 +240,9 @@ Purchases["conquest.usa"] = {
 				-- CE Units
 
 				-- Infantry
-				{availability = "1.4", base = { "Infantry", "Squad" }, class = {}, grade = "Grade3", posture = { "Flexible" }, roles = { "Line" }, effects = { "VsInfantry" }, unit = "squad_10th_mountain_late_off_1"},
-				{availability = "1.4", base = { "Infantry", "Single" }, class = {}, grade = "Grade4", posture = { "Flexible" }, roles = { "Recon" }, effects = { "VsInfantry" }, unit = "single_101st_late_pathfinder_sniper"},
-				{availability = "1.5", base = { "Infantry", "Single" }, class = {}, grade = "Grade2", posture = { "Flexible" }, roles = {}, effects = { "VsInfantry", "VsVehicle", "VsArmor" }, unit = "single_signaller"},
+				{availability = "1.4", base = { "Infantry", "Squad" }, class = {}, grade = "Grade3", posture = { "Flexible" }, roles = { "Line" }, effects = { "VsInfantry" }, unit = "squad_10th_mountain_late_off_1(usa)"},
+				{availability = "1.4", base = { "Infantry", "Single" }, class = {}, grade = "Grade4", posture = { "Flexible" }, roles = { "Recon" }, effects = { "VsInfantry" }, unit = "single_101st_late_pathfinder_sniper(usa)"},
+				{availability = "1.5", base = { "Infantry", "Single" }, class = {}, grade = "Grade3", posture = { "Flexible" }, roles = { "Breakthrough" }, effects = { "VsInfantry", "VsVehicle", "VsArmor" }, unit = "single_signaller(usa)"},
 
 				-- Cannons
 				{availability = "1.1", base = { "Cannon" }, class = { "Light" }, grade = "Grade1", posture = { "Defensive" }, roles = { "AntiTank" }, effects = { "VsVehicle", "VsArmor" }, unit = "37mm_m3"},

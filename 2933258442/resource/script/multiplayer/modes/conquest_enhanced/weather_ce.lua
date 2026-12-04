@@ -10,7 +10,7 @@ CEWeather = CEWeather or {}
 
 CEWeather.Config = {
   Enabled = true,
-  ApplyDelay = { min = 5 * 60 * 1000, max = 20 * 60 * 1000 },
+  ApplyDelay = { min = 5 * 60 * 1000, max = 25 * 60 * 1000 },
   StrongWeatherChance = 0.5, -- Used only when strong_weather_enabled == 1.
 }
 
