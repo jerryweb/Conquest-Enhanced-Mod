@@ -1,0 +1,27 @@
+;_________________________________________
+; USSR Incendiary AT Gun
+;=========================================
+
+
+{from "pattern gun"			; "Ampulomet"
+	{filling "bulletrus_125 ic"}
+	{fireSound "gun/ampulomet"}
+	{reloadSound "panzershreck"}
+
+	{SpreadTolerance 0.75}		;// Zeroing up to 75% needed before fire
+	{ZeroingAccuracy 0.8 0.65 0.55 0.5 0.45}
+	{spreading {SpreadXYRatio 1}}
+
+	{calibre 125}
+
+	{gravity 1.5}
+	{range 110 110}
+	{DisableRicochet}
+
+	("reload time" seconds(10))
+
+	("velocity" mps(75))
+
+	("accuracy_direct" r1(5) range_ap(150) range_he(150) range_heat(150))
+	{unlimitedRangeTPC 0}	;// restrict range in TPC/FPC
+}
