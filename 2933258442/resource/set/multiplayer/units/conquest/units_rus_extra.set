@@ -142,29 +142,59 @@
     {cost 10}{not_for_player_sale 1}
     {action "airstrike:ally_infantry_support"}
 }
-; cost = 25
-{"heavy_artillery_barrage"
-    ("squad_vehicle" side(rus) period(mid)  min_stage(1) max_stage(99) cw(0) cp(10) crew(tankman:0) vehicle(offmap_placeholder_6))
-    {cost 25}
+; cost = 20
+{"heavy_artillery_barrage_rus"
+    ("squad_vehicle" side(rus) period(mid)  min_stage(1) max_stage(99) cw(0) cp(30) crew(pilot:0) vehicle(offmap_placeholder_6))
+    {cost_sp 20}
+	{cost 0}
     {action "airstrike:conquest_artillery_barrage_heavy"}
 }
-; cost = 40
-{"super_heavy_artillery_barrage"
-    ("squad_vehicle" side(rus) period(mid)  min_stage(1) max_stage(99) cw(0) cp(10) crew(tankman:0) vehicle(offmap_placeholder_8))
-    {cost 40}
+; cost = 24
+{"super_heavy_artillery_barrage_rus"
+    ("squad_vehicle" side(rus) period(mid)  min_stage(1) max_stage(99) cw(0) cp(50) crew(pilot:0) vehicle(offmap_placeholder_8))
+	{cost_sp 24}
+    {cost 0}
     {action "airstrike:conquest_artillery_barrage_super_heavy"}
 }
 ; cost = 15
-{"rocket_artillery_barrage"
-    ("squad_vehicle" side(rus) period(mid)  min_stage(1) max_stage(99) cw(0) cp(10) crew(tankman:0) vehicle(offmap_placeholder_5))
-    {cost 15} 
-    {action "airstrike:conquest_light_rocket_barrage"}
-}
+;{"rocket_artillery_barrage"
+;    ("squad_vehicle" side(rus) period(mid)  min_stage(1) max_stage(99) cw(0) cp(10) crew(tankman:0) vehicle(offmap_placeholder_5))
+;    {cost 15} 
+;    {action "airstrike:conquest_light_rocket_barrage"}
+;}
 ; cost = 35
-{"heavy_rocket_artillery_barrage"
-    ("squad_vehicle" side(rus) period(mid)  min_stage(1) max_stage(99) cw(0) cp(10) crew(tankman:0) vehicle(offmap_placeholder_6))
-    {cost 25} 
-    {action "airstrike:conquest_heavy_rocket_barrage"}
+;{"heavy_rocket_artillery_barrage"
+;    ("squad_vehicle" side(rus) period(mid)  min_stage(1) max_stage(99) cw(0) cp(10) crew(tankman:0) vehicle(offmap_placeholder_6))
+;    {cost 25} 
+;    {action "airstrike:conquest_heavy_rocket_barrage"}
+;}
+
+; cost = 2
+{"122mm_m1910_smoke_barrage"
+    ("squad_vehicle" side(rus) period(mid)  min_stage(1) max_stage(99) cw(0) cp(-10) crew(tankman:0) vehicle(offmap_placeholder))
+    {cost 2} 
+    {round_multiple 1.0}
+    {action "airstrike:conquest_smoke_barrage_105_ger"}
+}
+
+{"82mm_bm37_mortar_barrage"
+	("squad_vehicle" side(rus) period(mid)  min_stage(1) max_stage(99) cw(0) cp(0) crew(artilleryman:0) vehicle(offmap_placeholder_3))
+	{cost 8} ;82mm_bm37 cost 250 - 248 = 2
+	{round_multiple 1.0}
+	{action "airstrike:conquest_mortar_barrage_80"}
+}
+{"120mm_pm38_mortar_barrage"
+	("squad_vehicle" side(rus) period(mid)  min_stage(5) max_stage(99) cw(0) cp(0) crew(artilleryman:0) vehicle(offmap_placeholder_4))
+	{cost 12} ;120mm_pm38 cost 450 - 447 = 3
+	{round_multiple 1.0}
+	{action "airstrike:conquest_mortar_barrage_120"}
+}
+; cost = 18
+{"152mm_ml20_artillery_barrage"
+	("squad_vehicle" side(rus) period(mid)  min_stage(4) max_stage(99) cw(0) cp(0) crew(artilleryman:0) vehicle(offmap_placeholder_5))
+	{cost 18} ;152mm_ml20 cost 100 - 996 = 4
+	{round_multiple 1.0}
+	{action "airstrike:conquest_artillery_barrage_152_rus"}
 }
 
 

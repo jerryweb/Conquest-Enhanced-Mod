@@ -54,6 +54,12 @@
 	{button "vehicles"}
 )
 
+(define "offmap_squad_vehicle"
+    ("special_generic_v_conquest" t(%side %period) r(%min_stage) mr(%max_stage) cw(%cw) cp(%cp) cost_sp(%cost_sp)) ;//h
+    {content "%vehicle ( mp/%side/%period/%crew )"}
+    {button "vehicles"}
+)
+
 ; emplacements
 (define "emplacement"
 	("generic_v_conquest" t(%side %period lvl1 lvl2 lvl3 lvl4) r(%min_stage) mr(%max_stage) cw(%cw) cp(%cp))

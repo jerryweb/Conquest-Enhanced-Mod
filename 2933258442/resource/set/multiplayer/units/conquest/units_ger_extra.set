@@ -188,6 +188,7 @@
 {"pz756r"
 	("vehicle2" side(ger) period(mid) min_stage(8) max_stage(99) cw(0) cp(34) crew1(tankman:4) crew2(tank_commander:1))
 	{cost 800}
+	{cost_sp 5}
 }
 ;
 ;
@@ -212,25 +213,29 @@
 ; cost = 10
 {"supply_drop_axis"
 	("squad_vehicle" side(ger) period(mid) min_stage(1) max_stage(99) cw(0) cp(11) crew(pilot:3) vehicle(c47_d))
-	{cost 10}
+	{cost_sp 10}
+	{cost 100}
 	{action "airstrike:ger_supply_drop_aim"}
 }
 
 {"supply_drop_75mm_legebig18"
 	("squad_vehicle" side(ger) period(mid) min_stage(1) max_stage(99) cw(0) cp(12) crew(pilot:3) vehicle(c47_d))
-	{cost 6}{round_multiple 1.0}
+	{cost_sp 6}
+	{cost 100}{round_multiple 1.0}
 	{action "airstrike:paradrop_75mm_legebig18"}
 }
 
 {"supply_drop_75mm_lg40"
 	("squad_vehicle" side(ger) period(mid) min_stage(1) max_stage(99) cw(0) cp(12) crew(pilot:3) vehicle(c47_d))
-	{cost 4}{round_multiple 1.0}
+	{cost_sp 4}
+	{cost 100}{round_multiple 1.0}
 	{action "airstrike:paradrop_75mm_lg40"}
 }
 
 {"supply_drop_mg34_lafette"
 	("squad_vehicle" side(ger) period(mid) min_stage(1) max_stage(99) cw(0) cp(3) crew(pilot:3) vehicle(c47_d))
-	{cost 3}{round_multiple 1.0}
+	{cost_sp 3}
+	{cost 100}{round_multiple 1.0}
 	{action "airstrike:paradrop_mg34_lafette"}
 }
 
@@ -239,30 +244,76 @@
 ;|					Support						|
 ;|______________________________________________|
 
-; cost = 16
-{"heavy_artillery_barrage"
-    ("squad_vehicle" side(ger) period(mid)  min_stage(1) max_stage(99) cw(0) cp(30) sp(16) crew(pilot:0) vehicle(offmap_placeholder_6))
-    {cost 25}
+; cost = 20
+{"heavy_artillery_barrage_ger"
+    ("squad_vehicle" side(ger) period(mid)  min_stage(1) max_stage(99) cw(0) cp(30) crew(pilot:0) vehicle(offmap_placeholder_6))
+    {cost_sp 20}
+	{cost 0}
     {action "airstrike:conquest_artillery_barrage_heavy"}
 }
 
-; cost = 20
-{"super_heavy_artillery_barrage"
-    ("squad_vehicle" side(ger) period(mid)  min_stage(1) max_stage(99) cw(0) cp(50) sp(20) crew(pilot:0) vehicle(offmap_placeholder_8))
-    {cost 40}
+; cost = 24
+{"super_heavy_artillery_barrage_ger"
+    ("squad_vehicle" side(ger) period(mid)  min_stage(1) max_stage(99) cw(0) cp(50) crew(pilot:0) vehicle(offmap_placeholder_8))
+	{cost_sp 24}
+   {cost 0}
     {action "airstrike:conquest_artillery_barrage_super_heavy"}
+}
+
+; cost = 5
+{"80mm_sgrw34_mortar_barrage"
+	("squad_vehicle" side(ger) period(mid)  min_stage(1) max_stage(99) cw(0) cp(3) crew(artilleryman:0) vehicle(offmap_placeholder_3))
+	{cost_sp 8}
+	{cost 0} ;80mm_sgrw34 cost 250 - 248 = 2
+	{round_multiple 1.0}
+	{action "airstrike:conquest_mortar_barrage_80"}
+}
+; cost = 12
+{"120mm_sgrw42_mortar_barrage"
+	("squad_vehicle" side(ger) period(mid)  min_stage(5) max_stage(99) cw(0) cp(3) crew(artilleryman:0) vehicle(offmap_placeholder_4))
+	{cost_sp 12}
+	{cost 0} ;120mm_sgrw42 cost 450 - 447 = 3
+	{round_multiple 1.0}
+	{action "airstrike:conquest_mortar_barrage_120"}
+}
+
+; cost = 2
+{"105mm_lefh18_smoke_barrage"
+    ("squad_vehicle" side(ger) period(mid)  min_stage(1) max_stage(99) cw(0) cp(15) crew(artilleryman:0) vehicle(offmap_placeholder))
+	{cost_sp 2}
+    {cost 0} ;105mm_lefh18 cost 750 - 749 = 1
+    {round_multiple 1.0}
+    {action "airstrike:conquest_smoke_barrage_105_ger"}
+}
+
+; cost = 12
+{"105mm_lefh18_artillery_barrage"
+	("squad_vehicle" side(ger) period(mid)  min_stage(3) max_stage(99) cw(0) cp(5) crew(artilleryman:0) vehicle(offmap_placeholder_4))
+	{cost_sp 12}
+	{cost 0};105mm_lefh18 cost 750 - 747 = 3
+	{round_multiple 1.0}
+	{action "airstrike:conquest_artillery_barrage_105_ger"}
+}
+
+; cost = 18
+{"150mm_sfh18_artillery_barrage"
+	("squad_vehicle" side(ger) period(mid)  min_stage(4) max_stage(99) cw(0) cp(5) crew(artilleryman:0) vehicle(offmap_placeholder_5))
+	{cost_sp 18}
+	{cost 0} ;150mm_sfh18 cost 1000 - 996 = 4
+	{round_multiple 1.0}
+	{action "airstrike:conquest_artillery_barrage_150_ger"}
 }
 
 ; cost = 15
 ;{"rocket_artillery_barrage"
-;    ("squad_vehicle" side(ger) period(mid)  min_stage(1) max_stage(99) cw(0) cp(22) sp(15) crew(pilot:0) vehicle(offmap_placeholder_5))
+;    ("offmap_squad_vehicle" side(ger) period(mid)  min_stage(1) max_stage(99) cw(0) cp(22) crew(pilot:0) vehicle(offmap_placeholder_5))
 ;    {cost 15} 
 ;    {action "airstrike:conquest_light_rocket_barrage"}
 ;}
 
 ; cost = 35
 ;{"heavy_rocket_artillery_barrage"
-;    ("squad_vehicle" side(ger) period(mid)  min_stage(1) max_stage(99) cw(0) cp(33) crew(pilot:0) vehicle(offmap_placeholder_6))
+;    ("offmap_squad_vehicle" side(ger) period(mid)  min_stage(1) max_stage(99) cw(0) cp(33) crew(pilot:0) vehicle(offmap_placeholder_6))
 ;    {cost 25} 
 ;    {action "airstrike:conquest_heavy_rocket_barrage"}
 ;} 

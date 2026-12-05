@@ -74,28 +74,70 @@
 	{action "airstrike:rus_supply_drop_aim"}
 }
 
-{"heavy_artillery_barrage"
-    ("squad_vehicle" side(usa) period(mid)  min_stage(1) max_stage(99) cw(0) cp(10) crew(pilot:0) vehicle(offmap_placeholder_6))
-    {cost_sp 25}
+; cost = 20
+{"heavy_artillery_barrage_usa"
+    ("squad_vehicle" side(usa) period(mid)  min_stage(1) max_stage(99) cw(0) cp(30) crew(pilot:0) vehicle(offmap_placeholder_6))
+    {cost_sp 20}
+	{cost 0}
     {action "airstrike:conquest_artillery_barrage_heavy"}
 }
 
-{"super_heavy_artillery_barrage"
-    ("squad_vehicle" side(usa) period(mid)  min_stage(1) max_stage(99) cw(0) cp(10) crew(pilot:0) vehicle(offmap_placeholder_8))
-    {cost_sp 40}
+; cost = 24
+{"super_heavy_artillery_barrage_usa"
+    ("squad_vehicle" side(usa) period(mid)  min_stage(1) max_stage(99) cw(0) cp(50) crew(pilot:0) vehicle(offmap_placeholder_8))
+	{cost_sp 24}
+    {cost 0}
     {action "airstrike:conquest_artillery_barrage_super_heavy"}
 }
 
-{"rocket_artillery_barrage"
-    ("squad_vehicle" side(usa) period(mid)  min_stage(1) max_stage(99) cw(0) cp(10) crew(pilot:0) vehicle(offmap_placeholder_5))
-    {cost_sp 15} 
-    {action "airstrike:conquest_light_rocket_barrage"}
+;{"rocket_artillery_barrage"
+;    ("squad_vehicle" side(usa) period(mid)  min_stage(1) max_stage(99) cw(0) cp(10) crew(pilot:0) vehicle(offmap_placeholder_5))
+;    {cost_sp 15} 
+;    {action "airstrike:conquest_light_rocket_barrage"}
+;}
+
+;{"heavy_rocket_artillery_barrage"
+;    ("squad_vehicle" side(usa) period(mid)  min_stage(1) max_stage(99) cw(0) cp(10) crew(pilot:0) vehicle(offmap_placeholder_6))
+;    {cost_sp 25} 
+;    {action "airstrike:conquest_heavy_rocket_barrage"}
+;}
+
+{"81mm_m1_mortar_barrage"
+	("squad_vehicle" side(usa) period(mid)  min_stage(1) max_stage(99) cw(0) cp(0) crew(artilleryman:0) vehicle(81mm_m1))
+	{cost_sp 2}
+	{cost -270} ;81mm_m1 cost 270
+	{round_multiple 1.0}
+	{action "airstrike:conquest_mortar_barrage_80"}
+}
+{"107mm_m2_mortar_barrage"
+	("squad_vehicle" side(usa) period(mid)  min_stage(5) max_stage(99) cw(0) cp(0) crew(artilleryman:0) vehicle(107mm_m2))
+	{cost_sp 3}
+	{cost -420} ;107mm_m2 cost 420
+	{round_multiple 1.0}
+	{action "airstrike:conquest_mortar_barrage_120"}
 }
 
-{"heavy_rocket_artillery_barrage"
-    ("squad_vehicle" side(usa) period(mid)  min_stage(1) max_stage(99) cw(0) cp(10) crew(pilot:0) vehicle(offmap_placeholder_6))
-    {cost_sp 25} 
-    {action "airstrike:conquest_heavy_rocket_barrage"}
+{"105mm_m2a1_smoke_barrage"
+	("squad_vehicle" side(usa) period(mid)  min_stage(3) max_stage(99) cw(0) cp(0) crew(artilleryman:0) vehicle(105mm_m2a1))
+	{cost_sp 1}
+	{cost -750} ;105mm_m2a1 cost 750
+	{round_multiple 1.0}
+	{action "airstrike:conquest_smoke_barrage_122_rus"}
+}
+{"105mm_m2a1_artillery_barrage"
+	("squad_vehicle" side(usa) period(mid)  min_stage(3) max_stage(99) cw(0) cp(0) crew(artilleryman:0) vehicle(105mm_m2a1))
+	{cost_sp 3}
+	{cost -750} ;105mm_m2a1 cost 750
+	{round_multiple 1.0}
+	{action "airstrike:conquest_artillery_barrage_122_rus"}
+}
+
+{"155mm_m1_artillery_barrage"
+	("squad_vehicle" side(usa) period(mid)  min_stage(4) max_stage(99) cw(0) cp(0) crew(artilleryman:0) vehicle(155mm_m1))
+	{cost_sp 4}
+	{cost -1000} ;155mm_m1 cost 1000
+	{round_multiple 1.0}
+	{action "airstrike:conquest_artillery_barrage_152_rus"}
 }
 
 

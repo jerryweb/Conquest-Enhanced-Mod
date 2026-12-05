@@ -115,32 +115,32 @@
 ;|					Support						|
 ;|______________________________________________|
 ; cost = 25
-{"heavy_artillery_barrage"
-    ("squad_vehicle" side(eng) period(mid)  min_stage(1) max_stage(99) cw(0) cp(10) crew(pilot:0) vehicle(offmap_placeholder_6))
-    {cost 25}
+; cost = 20
+{"heavy_artillery_barrage_rus"
+    ("squad_vehicle" side(rus) period(mid)  min_stage(1) max_stage(99) cw(0) cp(30) crew(pilot:0) vehicle(offmap_placeholder_6))
+    {cost_sp 20}
+	{cost 0}
     {action "airstrike:conquest_artillery_barrage_heavy"}
 }
-
-; cost = 40
-{"super_heavy_artillery_barrage"
-    ("squad_vehicle" side(eng) period(mid)  min_stage(1) max_stage(99) cw(0) cp(10) crew(pilot:0) vehicle(offmap_placeholder_8))
-    {cost 40}
+; cost = 24
+{"super_heavy_artillery_barrage_rus"
+    ("squad_vehicle" side(rus) period(mid)  min_stage(1) max_stage(99) cw(0) cp(50) crew(pilot:0) vehicle(offmap_placeholder_8))
+	{cost_sp 24}
+    {cost 0}
     {action "airstrike:conquest_artillery_barrage_super_heavy"}
 }
-
 ; cost = 15
-{"rocket_artillery_barrage"
-    ("squad_vehicle" side(eng) period(mid)  min_stage(1) max_stage(99) cw(0) cp(10) crew(pilot:0) vehicle(offmap_placeholder_5))
-    {cost 15} 
-    {action "airstrike:conquest_light_rocket_barrage"}
-}
-
+;{"rocket_artillery_barrage"
+;    ("squad_vehicle" side(rus) period(mid)  min_stage(1) max_stage(99) cw(0) cp(10) crew(tankman:0) vehicle(offmap_placeholder_5))
+;    {cost 15} 
+;    {action "airstrike:conquest_light_rocket_barrage"}
+;}
 ; cost = 35
-{"heavy_rocket_artillery_barrage"
-    ("squad_vehicle" side(eng) period(mid)  min_stage(1) max_stage(99) cw(0) cp(10) crew(pilot:0) vehicle(offmap_placeholder_6))
-    {cost 25} 
-    {action "airstrike:conquest_heavy_rocket_barrage"}
-}
+;{"heavy_rocket_artillery_barrage"
+;    ("squad_vehicle" side(rus) period(mid)  min_stage(1) max_stage(99) cw(0) cp(10) crew(tankman:0) vehicle(offmap_placeholder_6))
+;    {cost 25} 
+;    {action "airstrike:conquest_heavy_rocket_barrage"}
+;}
 {"supply_drop_75mm_m1a1"
 	("squad_vehicle" side(eng) period(mid) min_stage(1) max_stage(99) cw(0) cp(12) crew(pilot:2) vehicle(c47_d))
 	{cost 6}{round_multiple 1.0}
