@@ -252,11 +252,11 @@
 
 (include "radio_vehicle_tagging.inc")
 
-{"ce_tractor_mp"
+{"ce_tractor"
     {on spawn
          {spawn "mp_watchout"
             {delay 60  {hide 5}}
          }
-         {tags add "ce_tractor_mp"} 
+         {tags add "ce_tractor"} 
     }
 }

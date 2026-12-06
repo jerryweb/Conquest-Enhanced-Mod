@@ -3061,6 +3061,12 @@
 									}
 								}
 							}
+							{"entity_state"
+								{selector
+									{tag player_spawn}
+								}
+								{tag_add rus}
+							}
 						}
 						{"case"
 							{condition
@@ -3106,6 +3112,12 @@
 										}
 									}
 								}
+							}
+							{"entity_state"
+								{selector
+									{tag player_spawn}
+								}
+								{tag_add ger}
 							}
 						}
 						{"case"
@@ -3153,6 +3165,12 @@
 									}
 								}
 							}
+							{"entity_state"
+								{selector
+									{tag player_spawn}
+								}
+								{tag_add fin}
+							}
 						}
 						{"case"
 							{condition
@@ -3199,6 +3217,12 @@
 									}
 								}
 							}
+							{"entity_state"
+								{selector
+									{tag player_spawn}
+								}
+								{tag_add usa}
+							}
 						}
 						{"case"
 							{condition
@@ -3244,6 +3268,12 @@
 										}
 									}
 								}
+							}
+							{"entity_state"
+								{selector
+									{tag player_spawn}
+								}
+								{tag_add eng}
 							}
 						}
 						{"default"
@@ -4245,7 +4275,7 @@
 								{value 0.33}
 							}
 							{"delay"
-								{time 300}
+								{time 600}
 							}
 						}
 						{"case"
@@ -4254,7 +4284,7 @@
 								{value 0.66}
 							}
 							{"delay"
-								{time 600}
+								{time 900}
 							}
 						}
 						{"case"
@@ -4263,7 +4293,7 @@
 								{value 1}
 							}
 							{"delay"
-								{time 900}
+								{time 1200}
 							}
 						}
 						{"default"
@@ -5535,7 +5565,7 @@
 					{terms
 						{"1.entities"
 							{selector
-								{tag ce_tractor_mp}
+								{tag ce_tractor}
 							}
 						}
 						{"2.event"
@@ -5561,7 +5591,7 @@
 									{tag player}
 									{type human}
 								}
-								{text "mission/multi/convoy_complete_reqard_alert"}
+								{text "mission/multi/convoy_complete_reward_alert"}
 							}
 						}
 					}
@@ -5571,6 +5601,691 @@
 					{"event"
 						{event "talk_on"}
 						{mode reset}
+						{delay 0}
+					}
+				}
+			} 
+
+; ============= CAPTURE LOGI MISSION SCRIPTS ===================================
+
+			{"conquest_enhanced_mechanics/find_abandoned_vehicle/spawn_obj_vehicle"
+				{condition
+					{terms
+						{"1.cmp_i"
+							{var "find_abandoned_veh_active$"}
+							{op ">"}
+							{value 0}
+						}
+						{"2.cmp_i"
+							{var "bot_army$"}
+							{op ">"}
+							{value 0}
+						}
+						{"3.cmp_i"
+							{var "garrison_end$"}
+							{op ">"}
+							{value 0}
+						}
+						{"4.entities"
+							{selector
+								{source advanced}
+								{group
+									{select
+										{tag
+											{tag player}
+										}
+									}
+									{include
+										{prop
+											{prop human}
+										}
+										{state
+											{state user_control}
+										}
+										{zone
+											{zone "gamezone"}
+										}
+									}
+									{exclude
+										{state
+											{state dead}
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+				{actions
+					{"delay"
+						{time 1}
+					}
+					{"entity_state"
+						{selector
+							{source advanced}
+							{group
+								{select
+									{tag
+										{tag drop_zone}
+									}
+								}
+								{include
+									{zone
+										{zone "fpc1"}
+									}
+								}
+								{exclude
+									{state
+										{state inactive}
+									}
+									{tag
+										{tag flag}
+									}
+								}
+							}
+							{amount 1
+							}
+							{sort
+								{type entity}
+								{entity
+									{amount 1
+									}
+									{tag player_spawn}
+								}
+								{mode farthest}
+							}
+						}
+						{tag_add abandoned_veh_spawn_option}
+					}
+					{"entity_state"
+						{selector
+							{source advanced}
+							{group
+								{select
+									{tag
+										{tag drop_zone}
+									}
+								}
+								{include
+									{zone
+										{zone "fpc2"}
+									}
+								}
+								{exclude
+									{state
+										{state inactive}
+									}
+									{tag
+										{tag flag}
+									}
+								}
+							}
+							{amount 1
+							}
+							{sort
+								{type entity}
+								{entity
+									{amount 1
+									}
+									{tag player_spawn}
+								}
+								{mode farthest}
+							}
+						}
+						{tag_add abandoned_veh_spawn_option}
+					}
+					{"entity_state"
+						{selector
+							{source advanced}
+							{group
+								{select
+									{tag
+										{tag drop_zone}
+									}
+								}
+								{include
+									{zone
+										{zone "fpc3"}
+									}
+								}
+								{exclude
+									{state
+										{state inactive}
+									}
+									{tag
+										{tag flag}
+									}
+								}
+							}
+							{amount 1
+							}
+							{sort
+								{type entity}
+								{entity
+									{amount 1
+									}
+									{tag player_spawn}
+								}
+								{mode farthest}
+							}
+						}
+						{tag_add abandoned_veh_spawn_option}
+					}
+					{"entity_state"
+						{selector
+							{source advanced}
+							{group
+								{select
+									{tag
+										{tag drop_zone}
+									}
+								}
+								{include
+									{zone
+										{zone "fpc4"}
+									}
+								}
+								{exclude
+									{state
+										{state inactive}
+									}
+									{tag
+										{tag flag}
+									}
+								}
+							}
+							{amount 1
+							}
+							{sort
+								{type entity}
+								{entity
+									{amount 1
+									}
+									{tag player_spawn}
+								}
+								{mode farthest}
+							}
+						}
+						{tag_add abandoned_veh_spawn_option}
+					}
+					{"entity_state"
+						{selector
+							{source advanced}
+							{group
+								{select
+									{tag
+										{tag drop_zone}
+									}
+								}
+								{include
+									{zone
+										{zone "fpc5"}
+									}
+								}
+								{exclude
+									{state
+										{state inactive}
+									}
+									{tag
+										{tag flag}
+									}
+								}
+							}
+							{amount 1
+							}
+							{sort
+								{type entity}
+								{entity
+									{amount 1
+									}
+									{tag player_spawn}
+								}
+								{mode farthest}
+							}
+						}
+						{tag_add abandoned_veh_spawn_option}
+					}
+					{"delay"
+						{time 0.2}
+					}
+					{"if"
+						{condition
+							{type entities}
+							{selector
+								{tag fpc1}
+								{zone "fpc1"}
+							}
+							{count
+								{op "=="}
+								{value 0}
+							}
+						}
+						{"entity_state"
+							{selector
+								{tag abandoned_veh_spawn_option}
+								{zone "fpc1"}
+							}
+							{tag_remove abandoned_veh_spawn_option}
+						}
+					}
+					{"if"
+						{condition
+							{type entities}
+							{selector
+								{tag fpc2}
+								{zone "fpc2"}
+							}
+							{count
+								{op "=="}
+								{value 0}
+							}
+						}
+						{"entity_state"
+							{selector
+								{tag abandoned_veh_spawn_option}
+								{zone "fpc2"}
+							}
+							{tag_remove abandoned_veh_spawn_option}
+						}
+					}
+					{"if"
+						{condition
+							{type entities}
+							{selector
+								{tag fpc3}
+								{zone "fpc3"}
+							}
+							{count
+								{op "=="}
+								{value 0}
+							}
+						}
+						{"entity_state"
+							{selector
+								{tag abandoned_veh_spawn_option}
+								{zone "fpc3"}
+							}
+							{tag_remove abandoned_veh_spawn_option}
+						}
+					}
+					{"if"
+						{condition
+							{type entities}
+							{selector
+								{tag fpc4}
+								{zone "fpc4"}
+							}
+							{count
+								{op "=="}
+								{value 0}
+							}
+						}
+						{"entity_state"
+							{selector
+								{tag abandoned_veh_spawn_option}
+								{zone "fpc4"}
+							}
+							{tag_remove abandoned_veh_spawn_option}
+						}
+					}
+					{"if"
+						{condition
+							{type entities}
+							{selector
+								{tag fpc5}
+								{zone "fpc5"}
+							}
+							{count
+								{op "=="}
+								{value 0}
+							}
+						}
+						{"entity_state"
+							{selector
+								{tag abandoned_veh_spawn_option}
+								{zone "fpc5"}
+							}
+							{tag_remove abandoned_veh_spawn_option}
+						}
+					}
+					{"delay"
+						{time 0.2}
+					}
+					{"switch"
+						{"case"
+							{condition
+								{type cmp_i}
+								{var "bot_army$"}
+								{op "=="}
+								{value 1}
+							}
+							{"entity_state"
+								{selector
+									{tag abandoned_veh_spawn_option}
+								}
+								{tag_add rus}
+							}
+						}
+						{"case"
+							{condition
+								{type cmp_i}
+								{var "bot_army$"}
+								{op "=="}
+								{value 2}
+							}
+							{"entity_state"
+								{selector
+									{tag abandoned_veh_spawn_option}
+								}
+								{tag_add ger}
+							}
+						}
+						{"case"
+							{condition
+								{type cmp_i}
+								{var "bot_army$"}
+								{op "=="}
+								{value 3}
+							}
+							{"entity_state"
+								{selector
+									{tag abandoned_veh_spawn_option}
+								}
+								{tag_add fin}
+							}
+						}
+						{"case"
+							{condition
+								{type cmp_i}
+								{var "bot_army$"}
+								{op "=="}
+								{value 4}
+							}
+							{"entity_state"
+								{selector
+									{tag abandoned_veh_spawn_option}
+								}
+								{tag_add usa}
+							}
+						}
+						{"case"
+							{condition
+								{type cmp_i}
+								{var "bot_army$"}
+								{op "=="}
+								{value 5}
+							}
+							{"entity_state"
+								{selector
+									{tag abandoned_veh_spawn_option}
+								}
+								{tag_add eng}
+							}
+						}
+						{"default"
+							{"entity_state"
+								{selector
+									{tag abandoned_veh_spawn_option}
+								}
+								{tag_add ger}
+							}
+						}
+					}
+					{"delay"
+						{time 1}
+					}
+					{"effect"
+						{selector
+							{source advanced}
+							{group
+								{select
+									{tag
+										{tag abandoned_veh_spawn_option}
+									}
+								}
+								{include
+									{prop
+										{prop logic_post}
+									}
+								}
+							}
+							{amount 1
+							}
+						}
+						{effect spawn_abandoned_veh_for_event}
+					}
+				}
+			}
+			{"conquest_enhanced_mechanics/find_abandoned_vehicle/abandoned_veh_event_wanring"
+				{condition
+					{expression "1 & !2"}
+					{terms
+						{"1.entities"
+							{selector
+								{source advanced}
+								{group
+									{select
+										{tag
+											{tag abandoned_veh_obj}
+										}
+									}
+									{include
+										{prop
+											{prop vehicle}
+										}
+										{state
+											{state chassis_work}
+										}
+										{zone
+											{zone "gamezone"}
+										}
+									}
+									{exclude
+										{state
+											{state inhabited}
+										}
+										{state
+											{state inactive}
+										}
+										{state
+											{state user_control}
+										}
+										{state
+											{state linked}
+										}
+										{tag
+											{tag _bot}
+										}
+									}
+								}
+							}
+						}
+						{"2.event"
+							{id "talk_on"}
+						}
+					}
+				}
+				{actions
+					{"delay"
+						{time 1}
+					}
+					{"event"
+						{event "talk_on"}
+						{mode set}
+						{delay 0}
+					}
+					{"delay"
+						{time 0.1}
+					}
+					{"talk"
+						{selector
+							{amount 1
+							}
+							{tag player}
+							{type human}
+						}
+						{text "mission/multi/abandoned_veh_event"}
+					}
+					{"delay"
+						{time 1}
+					}
+					{"call"
+						{function "show_capture_abandoned_veh_task"}
+					}
+					{"delay"
+						{time 8}
+					}
+					{"event"
+						{event "talk_on"}
+						{mode reset}
+						{delay 0}
+					}
+				}
+			}
+			{"conquest_enhanced_mechanics/find_abandoned_vehicle/abandoned_veh_event_complete_warning"
+				{condition
+					{expression "1 & !2"}
+					{terms
+						{"1.entities"
+							{selector
+								{source advanced}
+								{group
+									{select
+										{tag
+											{tag abandoned_veh_obj}
+										}
+									}
+									{include
+										{prop
+											{prop vehicle}
+										}
+										{state
+											{state "operatable inhabited user_control"}
+										}
+										{zone
+											{zone "gamezone"}
+										}
+									}
+									{exclude
+										{state
+											{state inactive}
+										}
+										{state
+											{state linked}
+										}
+										{tag
+											{tag _bot}
+										}
+									}
+								}
+							}
+						}
+						{"2.event"
+							{id "abandoned_veh_event_done"}
+						}
+					}
+				}
+				{actions
+					{"delay"
+						{time 1}
+					}
+					{"call"
+						{function "complete_capture_abandoned_veh_task"}
+					}
+					{"event"
+						{event "abandoned_veh_event_done"}
+						{mode set}
+						{delay 0}
+					}
+				}
+			}
+			{"conquest_enhanced_mechanics/find_abandoned_vehicle/abandoned_veh_event_failed"
+				{condition
+					{expression "1 & !2"}
+					{terms
+						{"1.entities"
+							{selector
+								{source advanced}
+								{group
+									{select
+										{tag
+											{tag abandoned_veh_obj}
+										}
+									}
+									{include
+										{prop
+											{prop vehicle}
+										}
+										{zone
+											{zone "gamezone"}
+										}
+										{destroyed_components
+											{masks
+												"body"
+											}
+										}
+									}
+									{exclude
+										{state
+											{state inhabited}
+										}
+										{state
+											{state linked}
+										}
+										{tag
+											{tag _bot}
+										}
+										{state
+											{state operatable}
+										}
+									}
+								}
+								{group
+									{select
+										{tag
+											{tag abandoned_veh_obj}
+										}
+									}
+									{include
+										{prop
+											{prop vehicle}
+										}
+										{zone
+											{zone "gamezone"}
+										}
+										{state
+											{state "operatable inhabited"}
+										}
+									}
+									{exclude
+										{state
+											{state user_control}
+										}
+										{state
+											{state inactive}
+										}
+										{state
+											{state linked}
+										}
+									}
+								}
+							}
+						}
+						{"2.event"
+							{id "abandoned_veh_event_done"}
+						}
+					}
+				}
+				{actions
+					{"delay"
+						{time 1}
+					}
+					{"call"
+						{function "fail_capture_abandoned_veh_task"}
+					}
+					{"event"
+						{event "abandoned_veh_event_done"}
+						{mode set}
 						{delay 0}
 					}
 				}

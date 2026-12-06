@@ -3249,7 +3249,7 @@
 			}
 			{"ai_logic/air/stage_ai_planes"
 				{condition
-					{expression "1 & (2 & 3) | (!2 & !3)"}
+					{expression "1 & 2"};(2 & 3) | (!2 & !3)"}
 					{terms
 						{"1.entities"
 							{selector

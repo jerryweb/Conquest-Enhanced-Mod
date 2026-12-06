@@ -45,13 +45,23 @@ end
 local function SetConvoyEventVars()
   convoyEventActive = false
   local losses = 0
-  if not ConquestState.botDefender and enableConvoyEvent > 0
-    and (enableConvoyEvent >= 1 or math.random() < enableConvoyEvent) then
+  if not ConquestState.botDefender and math.random() < enableConvoyEvent then
     losses = math.random(convoyAcceptableLossesMin, convoyAcceptableLossesMax)
     convoyEventActive = true
   end
   BotApi.Scene:SetVar("acceptable_convoy_losses", losses)
   print("acceptable_convoy_losses = ", losses)
+end
+
+-- Rolls the find-an-abandoned-vehicle event once per match. Only runs when the bot
+-- attacks. Writes find_abandoned_veh_active: 1 when the roll succeeds, otherwise 0.
+local function SetFindAbandonedVehicleVars()
+  local active = 0
+  if ConquestState.botDefender and enableFindAbandonedVehicleEvent > math.random() then
+    active = 1
+  end
+  BotApi.Scene:SetVar("find_abandoned_veh_active", active)
+  print("find_abandoned_veh_active = ", active)
 end
 
 -- Helper function to check if a table contains a specific value
@@ -149,6 +159,7 @@ function ConquestContext.SetCEVarsInMissionScript()
   checkVarPercentage("enable_ce_cut_communications_mechanic", enableCommunicationsCutMechanics)
 	checkVarPercentage("enable_ai_drug_enhancements", enableAiDrugEnhancements)
 	SetConvoyEventVars()
+	SetFindAbandonedVehicleVars()
 	
 end
 

@@ -1317,3 +1317,31 @@
 				}
 			}
 
+
+			{"show_capture_abandoned_veh_task"
+				{"task"
+					{name "capture_abandoned_veh"}
+				}
+				{"sound"
+					{name "mission/task_new"}
+				}
+			}
+			{"complete_capture_abandoned_veh_task"
+				{"task"
+					{name "capture_abandoned_veh"}
+					{state complete}
+				}
+				{"sound"
+					{name "mission/task_fulfilled"}
+				}
+			}
+			{"fail_capture_abandoned_veh_task"
+				{"task"
+					{name "capture_abandoned_veh"}
+					{state fail}
+				}
+				{"sound"
+					{name "mission/task_fail"}
+				}
+			}
+

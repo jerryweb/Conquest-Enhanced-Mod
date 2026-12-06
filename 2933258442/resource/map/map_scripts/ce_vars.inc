@@ -28,3 +28,5 @@
 
 	{"convoy_wave_count"}
 	{"acceptable_convoy_losses"}
+
+	{"find_abandoned_veh_active"}

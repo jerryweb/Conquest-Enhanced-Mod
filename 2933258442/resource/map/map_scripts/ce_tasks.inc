@@ -32,5 +32,10 @@
 				{desc "mission/multi/task_prep_convoy_route_event"}
 				{state hidden}
 			}
+			{"capture_abandoned_veh"
+				{desc "mission/multi/task_capture_abandoned_veh_event"}
+				{primary}
+				{state hidden}
+			}
 		}
 
