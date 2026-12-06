@@ -94,7 +94,7 @@ ConquestConfig.AttackerWaves = {
 	MaxWavesMax = 7,
 
 	MinUnits = 5,
-	MaxUnits = 6,
+	MaxUnits = 7,
 
 	Pattern = "escalating",
 	MinWaveUnits = 1,
@@ -177,8 +177,8 @@ ConquestConfig.DefenderOpening = {
 }
 
 ConquestConfig.DefenderCounterattack = {
-	MinUnits = 3,
-	MaxUnits = 5,
+	MinUnits = 4,
+	MaxUnits = 6,
 
 	-- Flag ownership must remain changed for this long before the defender responds.
 	ConfirmDelay = 50 * 1000,

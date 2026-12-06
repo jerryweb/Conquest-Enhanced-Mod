@@ -5091,7 +5091,7 @@
 			}
 			{"conquest_enhanced_mechanics/convoy/mission_end"
 				{condition
-					{expression "2 | (1 & !3 & !4 & 5) | 3"}
+					{expression "2 & 6 | (1 & !3 & !4 & 5) | 3"}
 					{terms
 						{"1.cmp_i"
 							{var "convoy_wave_count$"}
@@ -5144,6 +5144,11 @@
 								{op "=="}
 								{value 0}
 							}
+						}
+						{"6.cmp_i"
+							{var "user_is_defender$"}
+							{op "=="}
+							{value 1}
 						}
 					}
 				}
