@@ -70,7 +70,8 @@
 
 {"supply_drop_allies"
 	("squad_vehicle" side(usa) period(mid) min_stage(1) max_stage(99) cw(0) cp(-7) crew(pilot:2) vehicle(c47_d))
-	{cost 10}
+	{cost_sp 4}
+	{cost 100}
 	{action "airstrike:rus_supply_drop_aim"}
 }
 
@@ -144,7 +145,7 @@
 {"supply_drop_81mm_m1"
 	("squad_vehicle" side(usa) period(mid) min_stage(1) max_stage(99) cw(0) cp(12) crew(pilot:2) vehicle(c47_d))
 	{cost_sp 5}
-	{cost -5}
+	{cost 120}
 	{round_multiple 1.0}
 	{action "airstrike:paradrop_81mm_m1"}
 }
@@ -152,9 +153,16 @@
 {"supply_drop_m2_50cal_tripod"
 	("squad_vehicle" side(usa) period(mid) min_stage(1) max_stage(99) cw(0) cp(3) crew(pilot:2) vehicle(c47_d))
 	{cost_sp 5}
-	{cost -5}
+	{cost 100}
 	{round_multiple 1.0}
 	{action "airstrike:paradrop_m2_50cal_tripod"}
+}
+
+{"supply_drop_75mm_m1a1"
+	("squad_vehicle" side(eng) period(mid) min_stage(1) max_stage(99) cw(0) cp(12) crew(pilot:2) vehicle(c47_d))
+	{cost_sp 6}
+	{cost 205}{round_multiple 1.0}
+	{action "airstrike:paradrop_75mm_m1a1"}
 }
 
 {"allied_infantry_callin"
