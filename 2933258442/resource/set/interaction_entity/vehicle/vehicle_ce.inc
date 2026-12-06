@@ -149,6 +149,7 @@
     }
 
     {on "show_convoy_icon"       
+        {clear_inventory}
         {if tagged "_escort_troops"
             {add_view "mp_enemy" "mp_enemy" "body"}
             {view start "mp_enemy"}
@@ -180,65 +181,65 @@
             {spawn "inf_crate_ger" offset 0 200 0 random_position 100 constrain_after_dir random_orientation
                 {tags add "_supplies_dropped"}
                 {spawn "ammo" "basis"
-                    {delay 25  {hide 5}}
+                    {delay 10  {hide 5}}
                 }
             }
             {spawn "inf_crate_ger" offset 0 -200 0 random_position 100 constrain_after_dir random_orientation
                 {tags add "_supplies_dropped"}
                 {spawn "ammo" "basis"
-                    {delay 25  {hide 5}}
+                    {delay 10  {hide 5}}
                 }
             }
         else tagged "rus"
             {spawn "inf_crate_rus" offset 0 200 0 random_position 100 constrain_after_dir random_orientation
                 {tags add "_supplies_dropped"}
                 {spawn "ammo" "basis"
-                    {delay 25  {hide 5}}
+                    {delay 10  {hide 5}}
                 }
             }
             {spawn "inf_crate_rus" offset 0 -200 0 random_position 100 constrain_after_dir random_orientation
                 {tags add "_supplies_dropped"}
                 {spawn "ammo" "basis"
-                    {delay 25  {hide 5}}
+                    {delay 10  {hide 5}}
                 }
             }
         else tagged "fin"
             {spawn "inf_crate_fin" offset 0 200 0 random_position 100 constrain_after_dir random_orientation
                 {tags add "_supplies_dropped"}
                 {spawn "ammo" "basis"
-                    {delay 25  {hide 5}}
+                    {delay 10  {hide 5}}
                 }
             }
             {spawn "inf_crate_fin" offset 0 -200 0 random_position 100 constrain_after_dir random_orientation
                 {tags add "_supplies_dropped"}
                 {spawn "ammo" "basis"
-                    {delay 25  {hide 5}}
+                    {delay 10  {hide 5}}
                 }
             }
         else tagged "usa"
             {spawn "inf_crate_usa" offset 0 200 0 random_position 100 constrain_after_dir random_orientation
                 {tags add "_supplies_dropped"}
                 {spawn "ammo" "basis"
-                    {delay 25  {hide 5}}
+                    {delay 10  {hide 5}}
                 }
             }
             {spawn "inf_crate_usa" offset 0 -200 0 random_position 100 constrain_after_dir random_orientation
                 {tags add "_supplies_dropped"}
                 {spawn "ammo" "basis"
-                    {delay 25  {hide 5}}
+                    {delay 10  {hide 5}}
                 }
             }
         else tagged "eng"
             {spawn "inf_crate_eng" offset 0 200 0 random_position 100 constrain_after_dir random_orientation
                 {tags add "_supplies_dropped"}
                 {spawn "ammo" "basis"
-                    {delay 25  {hide 5}}
+                    {delay 10  {hide 5}}
                 }
             }
             {spawn "inf_crate_eng" offset 0 -200 0 random_position 100 constrain_after_dir random_orientation
                 {tags add "_supplies_dropped"}
                 {spawn "ammo" "basis"
-                    {delay 25  {hide 5}}
+                    {delay 10  {hide 5}}
                 }
             }
         }
