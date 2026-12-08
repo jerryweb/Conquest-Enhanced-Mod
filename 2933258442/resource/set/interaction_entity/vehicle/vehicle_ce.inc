@@ -149,7 +149,7 @@
     }
 
     {on "show_convoy_icon"       
-        {clear_inventory}
+        ;{clear_inventory}
         {if tagged "_escort_troops"
             {add_view "mp_enemy" "mp_enemy" "body"}
             {view start "mp_enemy"}
