@@ -119,6 +119,14 @@
     }
 }
 
+{"mortar_pit_emplacement"
+    {on spawn
+        {delay 5.1
+            {spawn "trench_dirt_mortar_engineer" offset 50 0 0}
+        }
+    }
+}
+
 {"37mm_pstk36"
     {on "construction_sandbag_cannon_standard" overload}
     {on "construction_sandbag_cannon_shallow" overload}

@@ -239,6 +239,14 @@
 	 }
 }
 
+{"howitzer_pit_emplacement"
+	{on spawn
+		{delay 1.1
+			{spawn "trench_dirt_mortar_engineer" "fx_invers" x}
+		}
+	}
+}
+
 {"ai_support"
 	{on spawn
       {tags add "ai_support_callin"}
