@@ -33,19 +33,19 @@
 		{"fortifications" "heavy_mg_maxim_m1910_30"}
 		{"fortifications" "heavy_mg_m1917_30cal"}
 
-		{"fortifications" "placement_nest"}
-		{"fortifications" "watch_tower"}
-		{"fortifications" "emplacement_trench"}
-		{"fortifications" "pillbox_earth"}
-		{"fortifications" "sandbag_watchtower"}
-		{"fortifications" "sandbag_heap_curved"}
-        {"fortifications" "fire_position"}
-		{"fortifications" "mg_new_foxhole"}
-        {"fortifications" "sandbag_framed_straight"}
-        {"fortifications" "sand_shuttering_box5"}
-		{"fortifications" "sand_shuttering_box1"}
-        {"fortifications" "sandbag_straight_heap"}
-         {"fortifications" "mg42_lafette_emplacement"}
+		;{"fortifications" "placement_nest"}
+		;{"fortifications" "watch_tower"}
+		;{"fortifications" "emplacement_trench"}
+		;{"fortifications" "pillbox_earth"}
+		;{"fortifications" "sandbag_watchtower"}
+		;{"fortifications" "sandbag_heap_curved"}
+        ;{"fortifications" "fire_position"}
+		;{"fortifications" "mg_new_foxhole"}
+        ;{"fortifications" "sandbag_framed_straight"}
+        ;{"fortifications" "sand_shuttering_box5"}
+		;{"fortifications" "sand_shuttering_box1"}
+        ;{"fortifications" "sandbag_straight_heap"}
+        {"fortifications" "mg42_lafette_emplacement"}
         {"fortifications" "m1917_30cal_emplacement"}
         {"fortifications" "maxim_emplacement"}
         {"fortifications" "mgun_ring_emplacement"}
@@ -55,15 +55,15 @@
         {"fortifications" "emplacement_82mm_bm37"}
         {"fortifications" "emplacement_80mm_sgrw34_rapid"}
         {"fortifications" "emplacement_81mm_m1"}
-        {"fortifications" "blitz3_6_radio"}
+        ;{"fortifications" "blitz3_6_radio"}
         {"fortifications" "simple_mg_bunker_dummy"}
         {"fortifications" "supply_crate_build"}
         {"fortifications" "sandbag_bunker_dummy_50cal"}
         {"fortifications" "sandbag_bunker_ds39_stand"} ;// Added 7 June
 		{"fortifications" "sandbag_bunker_sg43_stand"} ;// Added 7 June
         {"fortifications" "sandbag_bunker_dummy_mg"}
-        {"fortifications" "modular_ce_trench"} ;// Added June 15
-        {"fortifications" "modular_ce_trench2"} ;// Added June 15
+        ;{"fortifications" "modular_ce_trench"} ;// Added June 15
+        ;{"fortifications" "modular_ce_trench2"} ;// Added June 15
         {"fortifications" "emplacement_305mm_mb_2_12"}
         {"fortifications" "emplacement_152mm_ml20"}
         {"fortifications" "emplacement_155mm_gpf_us"}
@@ -110,18 +110,18 @@
 		{"fortifications" "tank_cover"}
 		{"fortifications" "fin_bunker"}
 		{"fortifications" "fin_coastal_gun"}
-		{"fortifications" "placement_nest"}
-		{"fortifications" "watch_tower"}
-		{"fortifications" "emplacement_trench"}
-		{"fortifications" "pillbox_earth"}
-		{"fortifications" "sandbag_watchtower"}
-		{"fortifications" "sandbag_heap_curved"}
-        {"fortifications" "fire_position"}
-		{"fortifications" "mg_new_foxhole"}
-        {"fortifications" "sandbag_framed_straight"}
-        {"fortifications" "sand_shuttering_box5"}
-		{"fortifications" "sand_shuttering_box1"}
-        {"fortifications" "sandbag_straight_heap"}
+		;{"fortifications" "placement_nest"}
+		;{"fortifications" "watch_tower"}
+		;{"fortifications" "emplacement_trench"}
+		;{"fortifications" "pillbox_earth"}
+		;{"fortifications" "sandbag_watchtower"}
+		;{"fortifications" "sandbag_heap_curved"}
+        ;{"fortifications" "fire_position"}
+		;{"fortifications" "mg_new_foxhole"}
+        ;{"fortifications" "sandbag_framed_straight"}
+        ;{"fortifications" "sand_shuttering_box5"}
+		;{"fortifications" "sand_shuttering_box1"}
+        ;{"fortifications" "sandbag_straight_heap"}
 
 		{"fortifications" "heavy_mg_mg34"}
 		{"fortifications" "heavy_mg_maxim"}
